@@ -29,7 +29,7 @@ export default function ExamScreen() {
     clearDraft,
     addPendingSubmission,
   } = useExamStore();
-  const { user, isAuthenticated } = useAuthStore();
+  const { user } = useAuthStore();
   const online = useOnlineStatus();
 
   // Flush any pending submissions from previous sessions when back online
@@ -137,14 +137,10 @@ export default function ExamScreen() {
   });
 
   useEffect(() => {
-    if (!isAuthenticated || user?.role !== "candidate") {
-      router.replace("/candidate/login");
-      return;
-    }
-    if (exam && hasSubmitted(examId, user!.id)) {
+    if (exam && user && hasSubmitted(examId, user.id)) {
       router.replace("/candidate/dashboard");
     }
-  }, [isAuthenticated, user, exam, examId, hasSubmitted, router]);
+  }, [user, exam, examId, hasSubmitted, router]);
 
   // Enter fullscreen on mount
   useEffect(() => {
@@ -157,7 +153,7 @@ export default function ExamScreen() {
     setExamState("completed");
   };
 
-  if (!isAuthenticated || !exam || !user) return null;
+  if (!exam || !user) return null;
 
   const currentQuestion = exam.questions[currentIndex];
   const totalQuestions = exam.questions.length;

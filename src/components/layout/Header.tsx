@@ -39,7 +39,7 @@ export default function Header({ title }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6">
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6">
         {/* Left: Logo */}
         <div className="flex items-center gap-4">
           <Image

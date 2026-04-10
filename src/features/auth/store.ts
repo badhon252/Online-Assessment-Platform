@@ -5,6 +5,18 @@ import { persist } from "zustand/middleware";
 
 export type UserRole = "employer" | "candidate";
 
+/** Sync a lightweight cookie so Next.js middleware can read auth state. */
+function setAuthCookie(role: UserRole | null, expiresAt: number | null) {
+  if (typeof document === "undefined") return;
+  if (role && expiresAt) {
+    const expires = new Date(expiresAt).toUTCString();
+    document.cookie = `auth-role=${role}; path=/; expires=${expires}; SameSite=Lax`;
+  } else {
+    document.cookie =
+      "auth-role=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+  }
+}
+
 export interface MockUser {
   id: string;
   name: string;
@@ -76,11 +88,13 @@ export const useAuthStore = create<AuthStore>()(
           return { success: false, error: "Invalid email or password" };
         }
 
+        const expiresAt = Date.now() + SESSION_DURATION_MS;
         set({
           user: match.user,
           isAuthenticated: true,
-          sessionExpiresAt: Date.now() + SESSION_DURATION_MS,
+          sessionExpiresAt: expiresAt,
         });
+        setAuthCookie(match.user.role, expiresAt);
         return { success: true };
       },
 
@@ -90,6 +104,7 @@ export const useAuthStore = create<AuthStore>()(
           isAuthenticated: false,
           sessionExpiresAt: null,
         });
+        setAuthCookie(null, null);
       },
     }),
     {
@@ -98,7 +113,11 @@ export const useAuthStore = create<AuthStore>()(
         if (!state) return;
         // Check session expiry on rehydration
         if (state.sessionExpiresAt && Date.now() > state.sessionExpiresAt) {
-          state.logout();
+          state.logout(); // also clears the cookie
+        }
+        // Sync cookie with store — if store says logged out, clear any stale cookie
+        if (!state.isAuthenticated) {
+          setAuthCookie(null, null);
         }
         state.setHasHydrated(true);
       },

@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useMemo } from "react";
 import { useExamStore } from "@/shared/exam";
 import { useAuthStore } from "@/features/auth/store";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
@@ -23,18 +22,11 @@ const ITEMS_PER_PAGE_OPTIONS = [4, 8, 12];
 
 export default function CandidateDashboard() {
   const { exams, hasSubmitted } = useExamStore();
-  const { user, isAuthenticated } = useAuthStore();
-  const router = useRouter();
+  const { user } = useAuthStore();
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(8);
   const [showPerPageDropdown, setShowPerPageDropdown] = useState(false);
-
-  useEffect(() => {
-    if (!isAuthenticated || user?.role !== "candidate") {
-      router.replace("/candidate/login");
-    }
-  }, [isAuthenticated, user, router]);
 
   // Only show exams that have questions
   const availableExams = useMemo(() => {
@@ -55,8 +47,6 @@ export default function CandidateDashboard() {
     (page - 1) * perPage,
     page * perPage,
   );
-
-  if (!isAuthenticated || user?.role !== "candidate") return null;
 
   return (
     <AppShell headerTitle="Dashboard">

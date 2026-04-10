@@ -57,7 +57,7 @@ export default function LoginForm({ role }: LoginFormProps) {
     <div className="flex min-h-screen flex-col">
       {/* Header */}
       <header className="sticky top-0 z-50 w-full border-b bg-white">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6">
+        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6">
           <Image
             src="/logo.svg"
             alt="Logo"

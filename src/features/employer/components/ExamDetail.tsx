@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useExamStore } from "@/shared/exam";
-import { useAuthStore } from "@/features/auth/store";
 import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { CheckCircle } from "lucide-react";
@@ -13,17 +11,8 @@ export default function ExamDetail() {
   const params = useParams();
   const router = useRouter();
   const { getExamById } = useExamStore();
-  const { user, isAuthenticated } = useAuthStore();
   const examId = params.id as string;
   const exam = getExamById(examId);
-
-  useEffect(() => {
-    if (!isAuthenticated || user?.role !== "employer") {
-      router.replace("/employer/login");
-    }
-  }, [isAuthenticated, user, router]);
-
-  if (!isAuthenticated || user?.role !== "employer") return null;
 
   if (!exam) {
     return (

@@ -1,12 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useExamStore } from "@/shared/exam";
-import { useAuthStore } from "@/features/auth/store";
 import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,7 +37,6 @@ type BasicInfoData = z.infer<typeof basicInfoSchema>;
 
 export default function CreateOnlineTest() {
   const { addExam } = useExamStore();
-  const { user, isAuthenticated } = useAuthStore();
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [examId, setExamId] = useState<string | null>(null);
@@ -53,12 +51,6 @@ export default function CreateOnlineTest() {
   } = useForm<BasicInfoData>({
     resolver: zodResolver(basicInfoSchema),
   });
-
-  useEffect(() => {
-    if (!isAuthenticated || user?.role !== "employer") {
-      router.replace("/employer/login");
-    }
-  }, [isAuthenticated, user, router]);
 
   const onBasicInfoSubmit = (data: BasicInfoData) => {
     setSavedData(data);
@@ -84,8 +76,6 @@ export default function CreateOnlineTest() {
     setStep(2);
     toast.success("Basic info saved!");
   };
-
-  if (!isAuthenticated || user?.role !== "employer") return null;
 
   return (
     <AppShell headerTitle="Online Test">

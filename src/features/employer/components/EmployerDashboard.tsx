@@ -1,9 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { useRouter } from "next/navigation";
 import { useExamStore } from "@/shared/exam";
-import { useAuthStore } from "@/features/auth/store";
 import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
@@ -18,24 +16,15 @@ import {
   ChevronUp,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect } from "react";
 
 const ITEMS_PER_PAGE_OPTIONS = [4, 8, 12];
 
 export default function EmployerDashboard() {
   const { exams } = useExamStore();
-  const { user, isAuthenticated } = useAuthStore();
-  const router = useRouter();
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(8);
   const [showPerPageDropdown, setShowPerPageDropdown] = useState(false);
-
-  useEffect(() => {
-    if (!isAuthenticated || user?.role !== "employer") {
-      router.replace("/employer/login");
-    }
-  }, [isAuthenticated, user, router]);
 
   const debouncedSearch = useDebouncedValue(search, 300);
 
@@ -51,8 +40,6 @@ export default function EmployerDashboard() {
     (page - 1) * perPage,
     page * perPage,
   );
-
-  if (!isAuthenticated || user?.role !== "employer") return null;
 
   return (
     <AppShell headerTitle="Dashboard">
