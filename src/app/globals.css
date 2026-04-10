@@ -52,9 +52,9 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: #2d2d2d;
-  --primary: #ff8b36;
-  --primary-foreground: #343a40;
-  --secondary: #fbf4ea;
+  --primary: #6c3bfa;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f3ff;
   --secondary-foreground: #2d2d2d;
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);

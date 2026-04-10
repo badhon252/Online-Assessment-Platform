@@ -12,9 +12,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "sktch Labs",
+  title: "Online Assessment Platform",
   description:
-    "Design amazing digital experiences that create more happy in the world.",
+    "Simplified online assessment platform for employers and candidates.",
 };
 
 export default function RootLayout({
