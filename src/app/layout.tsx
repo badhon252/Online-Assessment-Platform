@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import MainProviders from "@/Providers/MainProviders";
-import Provider from "@/Providers/Provider";
 import { Toaster } from "sonner";
 
 const poppins = Poppins({
@@ -28,9 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${poppins.variable} antialiased`}>
-        <MainProviders>
-          <Provider> {children} </Provider>
-        </MainProviders>
+        <MainProviders>{children}</MainProviders>
         <Toaster position="top-right" closeButton />
       </body>
     </html>

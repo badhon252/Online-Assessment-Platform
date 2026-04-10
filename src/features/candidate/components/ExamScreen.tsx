@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useExamStore } from "@/shared/exam";
 import { useAuthStore } from "@/features/auth/store";
@@ -31,13 +31,45 @@ export default function ExamScreen() {
   const { tabSwitchCount, fullscreenExitCount, enterFullscreen } =
     useBehaviorTracking();
 
+  // Use refs for values needed inside callbacks to avoid stale closures.
+  // Synced via useEffect to comply with React 19's no-ref-writes-during-render rule.
+  const answersRef = useRef(answers);
+  const examStateRef = useRef(examState);
+  const isSubmittingRef = useRef(isSubmitting);
+
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+  useEffect(() => {
+    examStateRef.current = examState;
+  }, [examState]);
+  useEffect(() => {
+    isSubmittingRef.current = isSubmitting;
+  }, [isSubmitting]);
+
+  const doSubmit = useCallback(() => {
+    if (!exam || !user || isSubmittingRef.current) return;
+    setIsSubmitting(true);
+
+    const candidateAnswers: CandidateAnswer[] = Object.entries(
+      answersRef.current,
+    ).map(([questionId, answer]) => ({ questionId, answer }));
+
+    submitExam({
+      examId: exam.id,
+      candidateId: user.id,
+      answers: candidateAnswers,
+      tabSwitchCount,
+      fullscreenExitCount,
+    });
+  }, [exam, user, tabSwitchCount, fullscreenExitCount, submitExam]);
+
   const handleTimeout = useCallback(() => {
-    if (examState === "active") {
+    if (examStateRef.current === "active") {
       setExamState("timeout");
       doSubmit();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [examState]);
+  }, [doSubmit]);
 
   const { formattedTime } = useExamTimer({
     durationMinutes: exam?.duration || 30,
@@ -59,32 +91,8 @@ export default function ExamScreen() {
     enterFullscreen();
   }, [enterFullscreen]);
 
-  const doSubmit = useCallback(() => {
-    if (!exam || !user || isSubmitting) return;
-    setIsSubmitting(true);
-
-    const candidateAnswers: CandidateAnswer[] = Object.entries(answers).map(
-      ([questionId, answer]) => ({ questionId, answer }),
-    );
-
-    submitExam({
-      examId: exam.id,
-      candidateId: user.id,
-      answers: candidateAnswers,
-      tabSwitchCount,
-      fullscreenExitCount,
-    });
-  }, [
-    exam,
-    user,
-    answers,
-    tabSwitchCount,
-    fullscreenExitCount,
-    submitExam,
-    isSubmitting,
-  ]);
-
   const handleManualSubmit = () => {
+    if (isSubmitting) return;
     doSubmit();
     setExamState("completed");
   };

@@ -2,10 +2,13 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Exam, Question, CandidateAnswer, ExamSubmission } from "./types";
+import type { Exam, Question, ExamSubmission } from "./types";
 
-// Helper to generate IDs
-const genId = () => Math.random().toString(36).substring(2, 11);
+// Collision-resistant ID: timestamp prefix + random suffix
+const genId = () =>
+  Date.now().toString(36) +
+  "-" +
+  crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
 
 interface ExamStore {
   exams: Exam[];
@@ -99,6 +102,14 @@ export const useExamStore = create<ExamStore>()(
       },
 
       submitExam: (submission) => {
+        // Guard: prevent duplicate submissions for the same exam + candidate
+        const alreadySubmitted = get().submissions.some(
+          (s) =>
+            s.examId === submission.examId &&
+            s.candidateId === submission.candidateId,
+        );
+        if (alreadySubmitted) return;
+
         set((state) => ({
           submissions: [
             ...state.submissions,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 
 interface UseExamTimerProps {
   durationMinutes: number;
@@ -12,17 +12,20 @@ export function useExamTimer({
   onTimeout,
 }: UseExamTimerProps) {
   const [timeLeft, setTimeLeft] = useState(durationMinutes * 60);
+  const onTimeoutRef = useRef(onTimeout);
+
+  // Keep the ref current without retriggering the interval effect
+  useEffect(() => {
+    onTimeoutRef.current = onTimeout;
+  }, [onTimeout]);
 
   useEffect(() => {
-    if (timeLeft <= 0) {
-      onTimeout();
-      return;
-    }
-
     const interval = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(interval);
+          // Use ref so we always call the latest callback without restarting the interval
+          onTimeoutRef.current();
           return 0;
         }
         return prev - 1;
@@ -30,7 +33,7 @@ export function useExamTimer({
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [timeLeft, onTimeout]);
+  }, []);
 
   const formatTime = useCallback((seconds: number) => {
     const m = Math.floor(seconds / 60);

@@ -144,8 +144,8 @@ export default function LoginForm({ role }: LoginFormProps) {
 
             <p className="mt-4 text-center text-xs text-gray-400">
               {role === "employer"
-                ? "Demo: employer@test.com / any password"
-                : "Demo: candidate@test.com / any password"}
+                ? "Demo: employer@test.com / employer123"
+                : "Demo: candidate@test.com / candidate123"}
             </p>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useExamStore } from "@/shared/exam";
 import { useAuthStore } from "@/features/auth/store";
+import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,12 +37,14 @@ export default function EmployerDashboard() {
     }
   }, [isAuthenticated, user, router]);
 
+  const debouncedSearch = useDebouncedValue(search, 300);
+
   const filteredExams = useMemo(() => {
-    if (!search.trim()) return exams;
+    if (!debouncedSearch.trim()) return exams;
     return exams.filter((e) =>
-      e.title.toLowerCase().includes(search.toLowerCase()),
+      e.title.toLowerCase().includes(debouncedSearch.toLowerCase()),
     );
-  }, [exams, search]);
+  }, [exams, debouncedSearch]);
 
   const totalPages = Math.max(1, Math.ceil(filteredExams.length / perPage));
   const paginatedExams = filteredExams.slice(

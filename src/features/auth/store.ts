@@ -14,27 +14,42 @@ export interface MockUser {
   image?: string;
 }
 
-// Mock users for demo
-const MOCK_USERS: MockUser[] = [
+// Mock users for demo — in production, replace with real backend auth
+const MOCK_USERS: { user: MockUser; password: string }[] = [
   {
-    id: "emp-1",
-    name: "Arif Hossain",
-    email: "employer@test.com",
-    role: "employer",
-    refId: "16101121",
+    user: {
+      id: "emp-1",
+      name: "Arif Hossain",
+      email: "employer@test.com",
+      role: "employer",
+      refId: "16101121",
+    },
+    password: "employer123",
   },
   {
-    id: "cand-1",
-    name: "Jhon Smith Doe",
-    email: "candidate@test.com",
-    role: "candidate",
-    refId: "12341341",
+    user: {
+      id: "cand-1",
+      name: "Jhon Smith Doe",
+      email: "candidate@test.com",
+      role: "candidate",
+      refId: "12341341",
+    },
+    password: "candidate123",
   },
 ];
 
-interface AuthStore {
+// Session expires after 8 hours
+const SESSION_DURATION_MS = 8 * 60 * 60 * 1000;
+
+interface AuthState {
   user: MockUser | null;
   isAuthenticated: boolean;
+  sessionExpiresAt: number | null;
+}
+
+interface AuthStore extends AuthState {
+  _hasHydrated: boolean;
+  setHasHydrated: (v: boolean) => void;
   login: (
     email: string,
     password: string,
@@ -47,27 +62,51 @@ export const useAuthStore = create<AuthStore>()(
     (set) => ({
       user: null,
       isAuthenticated: false,
+      sessionExpiresAt: null,
+      _hasHydrated: false,
 
-      login: (email: string, _password: string) => {
-        const user = MOCK_USERS.find(
-          (u) => u.email.toLowerCase() === email.toLowerCase(),
+      setHasHydrated: (v: boolean) => set({ _hasHydrated: v }),
+
+      login: (email: string, password: string) => {
+        const match = MOCK_USERS.find(
+          (u) => u.user.email.toLowerCase() === email.toLowerCase(),
         );
 
-        if (!user) {
+        if (!match || match.password !== password) {
           return { success: false, error: "Invalid email or password" };
         }
 
-        // Accept any non-empty password for mock auth
-        set({ user, isAuthenticated: true });
+        set({
+          user: match.user,
+          isAuthenticated: true,
+          sessionExpiresAt: Date.now() + SESSION_DURATION_MS,
+        });
         return { success: true };
       },
 
       logout: () => {
-        set({ user: null, isAuthenticated: false });
+        set({
+          user: null,
+          isAuthenticated: false,
+          sessionExpiresAt: null,
+        });
       },
     }),
     {
       name: "auth-store",
+      onRehydrateStorage: () => (state) => {
+        if (!state) return;
+        // Check session expiry on rehydration
+        if (state.sessionExpiresAt && Date.now() > state.sessionExpiresAt) {
+          state.logout();
+        }
+        state.setHasHydrated(true);
+      },
+      partialize: (state) => ({
+        user: state.user,
+        isAuthenticated: state.isAuthenticated,
+        sessionExpiresAt: state.sessionExpiresAt,
+      }),
     },
   ),
 );

@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useExamStore } from "@/shared/exam";
 import { useAuthStore } from "@/features/auth/store";
+import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,12 +41,14 @@ export default function CandidateDashboard() {
     return exams.filter((e) => e.questions.length > 0);
   }, [exams]);
 
+  const debouncedSearch = useDebouncedValue(search, 300);
+
   const filteredExams = useMemo(() => {
-    if (!search.trim()) return availableExams;
+    if (!debouncedSearch.trim()) return availableExams;
     return availableExams.filter((e) =>
-      e.title.toLowerCase().includes(search.toLowerCase()),
+      e.title.toLowerCase().includes(debouncedSearch.toLowerCase()),
     );
-  }, [availableExams, search]);
+  }, [availableExams, debouncedSearch]);
 
   const totalPages = Math.max(1, Math.ceil(filteredExams.length / perPage));
   const paginatedExams = filteredExams.slice(
