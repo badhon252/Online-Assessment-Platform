@@ -58,3 +58,22 @@ export interface Candidate {
   email: string;
   refId: string;
 }
+
+/** Draft answers saved while an exam is in progress (auto-saved to localStorage). */
+export interface ExamDraft {
+  examId: string;
+  candidateId: string;
+  answers: Record<string, string | string[]>;
+  currentIndex: number;
+  tabSwitchCount: number;
+  fullscreenExitCount: number;
+  updatedAt: string;
+}
+
+/** A submission that failed to reach the server and should be retried. */
+export interface PendingSubmission {
+  id: string;
+  submission: Omit<ExamSubmission, "submittedAt">;
+  createdAt: string;
+  retryCount: number;
+}

@@ -2,7 +2,13 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Exam, Question, ExamSubmission } from "./types";
+import type {
+  Exam,
+  Question,
+  ExamSubmission,
+  ExamDraft,
+  PendingSubmission,
+} from "./types";
 
 // Collision-resistant ID: timestamp prefix + random suffix
 const genId = () =>
@@ -13,6 +19,8 @@ const genId = () =>
 interface ExamStore {
   exams: Exam[];
   submissions: ExamSubmission[];
+  drafts: ExamDraft[];
+  pendingSubmissions: PendingSubmission[];
 
   // Employer actions
   addExam: (exam: Omit<Exam, "id" | "createdAt" | "questions">) => string;
@@ -30,6 +38,18 @@ interface ExamStore {
   submitExam: (submission: Omit<ExamSubmission, "submittedAt">) => void;
   getExamById: (id: string) => Exam | undefined;
   hasSubmitted: (examId: string, candidateId: string) => boolean;
+
+  // Draft auto-save
+  saveDraft: (draft: Omit<ExamDraft, "updatedAt">) => void;
+  getDraft: (examId: string, candidateId: string) => ExamDraft | undefined;
+  clearDraft: (examId: string, candidateId: string) => void;
+
+  // Pending submission queue (offline retry)
+  addPendingSubmission: (
+    submission: Omit<ExamSubmission, "submittedAt">,
+  ) => void;
+  removePendingSubmission: (id: string) => void;
+  getPendingSubmissions: () => PendingSubmission[];
 }
 
 export const useExamStore = create<ExamStore>()(
@@ -37,6 +57,8 @@ export const useExamStore = create<ExamStore>()(
     (set, get) => ({
       exams: [],
       submissions: [],
+      drafts: [],
+      pendingSubmissions: [],
 
       addExam: (examData) => {
         const id = genId();
@@ -126,6 +148,68 @@ export const useExamStore = create<ExamStore>()(
         return get().submissions.some(
           (s) => s.examId === examId && s.candidateId === candidateId,
         );
+      },
+
+      // --- Draft auto-save ---
+      saveDraft: (draft) => {
+        set((state) => {
+          const idx = state.drafts.findIndex(
+            (d) =>
+              d.examId === draft.examId && d.candidateId === draft.candidateId,
+          );
+          const entry: ExamDraft = {
+            ...draft,
+            updatedAt: new Date().toISOString(),
+          };
+          if (idx >= 0) {
+            const updated = [...state.drafts];
+            updated[idx] = entry;
+            return { drafts: updated };
+          }
+          return { drafts: [...state.drafts, entry] };
+        });
+      },
+
+      getDraft: (examId, candidateId) => {
+        return get().drafts.find(
+          (d) => d.examId === examId && d.candidateId === candidateId,
+        );
+      },
+
+      clearDraft: (examId, candidateId) => {
+        set((state) => ({
+          drafts: state.drafts.filter(
+            (d) => !(d.examId === examId && d.candidateId === candidateId),
+          ),
+        }));
+      },
+
+      // --- Pending submission queue ---
+      addPendingSubmission: (submission) => {
+        const id = genId();
+        set((state) => ({
+          pendingSubmissions: [
+            ...state.pendingSubmissions,
+            {
+              id,
+              submission,
+              createdAt: new Date().toISOString(),
+              retryCount: 0,
+            },
+          ],
+        }));
+      },
+
+      removePendingSubmission: (id) => {
+        set((state) => ({
+          pendingSubmissions: state.pendingSubmissions.filter(
+            (p) => p.id !== id,
+          ),
+        }));
+      },
+
+      getPendingSubmissions: () => {
+        return get().pendingSubmissions;
       },
     }),
     {

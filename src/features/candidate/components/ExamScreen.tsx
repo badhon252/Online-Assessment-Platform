@@ -1,15 +1,17 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useEffect, useCallback, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useExamStore } from "@/shared/exam";
 import { useAuthStore } from "@/features/auth/store";
 import { useExamTimer } from "@/features/candidate/hooks/useExamTimer";
 import { useBehaviorTracking } from "@/features/candidate/hooks/useBehaviorTracking";
+import { useOnlineStatus } from "@/features/candidate/hooks/useOnlineStatus";
+import { useSubmissionRetry } from "@/features/candidate/hooks/useSubmissionRetry";
 import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { CheckCircle, Clock, XCircle } from "lucide-react";
+import { CheckCircle, Clock, WifiOff, XCircle } from "lucide-react";
 import type { CandidateAnswer } from "@/shared/exam";
 
 type ExamState = "active" | "timeout" | "completed";
@@ -18,15 +20,33 @@ export default function ExamScreen() {
   const params = useParams();
   const router = useRouter();
   const examId = params.id as string;
-  const { getExamById, submitExam, hasSubmitted } = useExamStore();
+  const {
+    getExamById,
+    submitExam,
+    hasSubmitted,
+    saveDraft,
+    getDraft,
+    clearDraft,
+    addPendingSubmission,
+  } = useExamStore();
   const { user, isAuthenticated } = useAuthStore();
+  const online = useOnlineStatus();
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
-  const [examState, setExamState] = useState<ExamState>("active");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  // Flush any pending submissions from previous sessions when back online
+  useSubmissionRetry();
 
   const exam = getExamById(examId);
+
+  // Restore draft via lazy initializers — no effect needed
+  const existingDraft = user ? getDraft(examId, user.id) : undefined;
+  const [currentIndex, setCurrentIndex] = useState(
+    () => existingDraft?.currentIndex ?? 0,
+  );
+  const [answers, setAnswers] = useState<Record<string, string | string[]>>(
+    () => existingDraft?.answers ?? {},
+  );
+  const [examState, setExamState] = useState<ExamState>("active");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { tabSwitchCount, fullscreenExitCount, enterFullscreen } =
     useBehaviorTracking();
@@ -47,6 +67,28 @@ export default function ExamScreen() {
     isSubmittingRef.current = isSubmitting;
   }, [isSubmitting]);
 
+  // Auto-save draft to store on every answer or navigation change
+  useEffect(() => {
+    if (!user || !examId || examState !== "active") return;
+    saveDraft({
+      examId,
+      candidateId: user.id,
+      answers,
+      currentIndex,
+      tabSwitchCount,
+      fullscreenExitCount,
+    });
+  }, [
+    answers,
+    currentIndex,
+    examId,
+    user,
+    examState,
+    tabSwitchCount,
+    fullscreenExitCount,
+    saveDraft,
+  ]);
+
   const doSubmit = useCallback(() => {
     if (!exam || !user || isSubmittingRef.current) return;
     setIsSubmitting(true);
@@ -55,14 +97,32 @@ export default function ExamScreen() {
       answersRef.current,
     ).map(([questionId, answer]) => ({ questionId, answer }));
 
-    submitExam({
+    const payload = {
       examId: exam.id,
       candidateId: user.id,
       answers: candidateAnswers,
       tabSwitchCount,
       fullscreenExitCount,
-    });
-  }, [exam, user, tabSwitchCount, fullscreenExitCount, submitExam]);
+    };
+
+    if (navigator.onLine) {
+      submitExam(payload);
+    } else {
+      // Queue for retry when connection returns
+      addPendingSubmission(payload);
+    }
+
+    // Draft is no longer needed once submitted/queued
+    clearDraft(exam.id, user.id);
+  }, [
+    exam,
+    user,
+    tabSwitchCount,
+    fullscreenExitCount,
+    submitExam,
+    addPendingSubmission,
+    clearDraft,
+  ]);
 
   const handleTimeout = useCallback(() => {
     if (examStateRef.current === "active") {
@@ -203,6 +263,17 @@ export default function ExamScreen() {
   return (
     <AppShell>
       <div className="mx-auto max-w-[1100px] px-6 py-8">
+        {/* Offline banner */}
+        {!online && (
+          <div className="mb-4 flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <WifiOff className="h-4 w-4 shrink-0" />
+            <span>
+              You are offline. Your answers are being saved locally and will
+              sync when your connection returns.
+            </span>
+          </div>
+        )}
+
         {/* Question counter + Timer */}
         <div className="mb-6 flex items-center justify-between rounded-xl border bg-white px-6 py-4">
           <p className="text-base font-medium">

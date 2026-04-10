@@ -8,4 +8,6 @@ export type {
   CandidateAnswer,
   ExamSubmission,
   Candidate,
+  ExamDraft,
+  PendingSubmission,
 } from "./types";
