@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useExamStore } from "@/store/exam.store";
+import { useExamStore } from "@/shared/exam";
 import { Button } from "@/components/ui/button";
 import { CheckCircle } from "lucide-react";
-import type { Question } from "@/types/exam";
+import type { Question } from "@/shared/exam";
 import AddQuestionModal from "./AddQuestionModal";
 import Link from "next/link";
 

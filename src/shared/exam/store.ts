@@ -2,12 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type {
-  Exam,
-  Question,
-  CandidateAnswer,
-  ExamSubmission,
-} from "@/types/exam";
+import type { Exam, Question, CandidateAnswer, ExamSubmission } from "./types";
 
 // Helper to generate IDs
 const genId = () => Math.random().toString(36).substring(2, 11);

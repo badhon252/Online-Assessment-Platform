@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/store/auth.store";
+import { useAuthStore } from "@/features/auth/store";
 import Image from "next/image";
 import Link from "next/link";
 

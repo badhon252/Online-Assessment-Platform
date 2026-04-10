@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   title: "Online Assessment Platform",
   description:
     "Simplified online assessment platform for employers and candidates.",
+  icons: {
+    icon: "/logo.svg",
+  },
 };
 
 export default function RootLayout({

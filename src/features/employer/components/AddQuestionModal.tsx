@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useExamStore } from "@/store/exam.store";
+import { useExamStore } from "@/shared/exam";
 import {
   Dialog,
   DialogContent,
@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/select";
 import { Trash2, Plus } from "lucide-react";
 import { toast } from "sonner";
-import type { Question, QuestionOption, QuestionType } from "@/types/exam";
+import type { Question, QuestionOption, QuestionType } from "@/shared/exam";
 
 interface AddQuestionModalProps {
   examId: string;
