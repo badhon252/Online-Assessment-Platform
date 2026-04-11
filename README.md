@@ -19,7 +19,6 @@ A simplified Online Assessment Platform with **Employer** and **Candidate** pane
 - [Getting Started](#getting-started)
 - [Project Structure](#project-structure)
 - [Mock Credentials](#mock-credentials)
-- [Additional Questions](#additional-questions)
 
 ---
 
@@ -54,7 +53,7 @@ A simplified Online Assessment Platform with **Employer** and **Candidate** pane
   - Behavioral stats summary (tab switches, fullscreen exits)
   - Accessible from the dashboard ("View Results") or immediately after submission
 - **Behavioral Tracking** — Tab switch detection and fullscreen exit tracking
-- **Offline Mode** — Draft answers saved to localStorage, auto-retry submission when connection returns
+- **Submission Retry** — Pending submissions are queued and auto-retried when connection returns
 
 ### General
 
@@ -81,7 +80,6 @@ A simplified Online Assessment Platform with **Employer** and **Candidate** pane
 | Authentication     | NextAuth.js 4.24 (mock)          |
 | Data Fetching      | TanStack React Query 5           |
 | Notifications      | Sonner 2.0                       |
-| Testing            | Jest 30 + Testing Library        |
 | Linting            | ESLint 9 + Prettier 3            |
 | Commit Conventions | Husky + Lint-staged + Commitlint |
 
@@ -105,8 +103,7 @@ cd Online-Assessment-Platform
 npm install
 
 # 3. Set up environment variables
-cp example.env.local .env.local
-# Edit .env.local with your values (see below)
+# Create a .env.local file (see below)
 
 # 4. Run the development server
 npm run dev
@@ -119,12 +116,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 Create a `.env.local` file in the root directory:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:3000/api
 NEXTAUTH_SECRET=your-secret-key-here
 NEXTAUTH_URL=http://localhost:3000
 ```
-
-Generate a secret with: `openssl rand -hex 32`
 
 ### Available Scripts
 
@@ -134,13 +128,12 @@ Generate a secret with: `openssl rand -hex 32`
 | Build       | `npm run build`      | Create a production build       |
 | Start       | `npm run start`      | Start the production server     |
 | Lint        | `npm run lint`       | Run ESLint                      |
-| Test        | `npm run test`       | Run Jest tests                  |
 | Type Check  | `npm run type-check` | TypeScript type validation      |
 | Commit      | `npm run commit`     | Interactive conventional commit |
 
 ---
 
-## Project Structure
+## Project Structure (Feature based folder structure)
 
 ```
 src/
@@ -159,8 +152,9 @@ src/
 │   ├── auth/                     # Authentication (store, guards)
 │   ├── candidate/
 │   │   ├── components/           # CandidateDashboard, ExamScreen, ExamResults
-│   │   └── hooks/                # useExamTimer, useBehaviorTracking,
-│   │                             # useOnlineStatus, useSubmissionRetry
+│   │   ├── hooks/                # useExamTimer, useBehaviorTracking, useOnlineStatus, useSubmissionRetry
+│   │   └── api/                  # Candidate-specific API calls (fetch exams, submit answers)
+|   |
 │   └── employer/
 │       └── components/           # EmployerDashboard, CreateOnlineTest,
 │                                 # AddQuestionModal, QuestionSetsStep
@@ -186,16 +180,6 @@ src/
 | `/candidate/exam/[id]`         | Candidate | Active exam screen        |
 | `/candidate/exam/[id]/results` | Candidate | Score & question review   |
 
-### Key Custom Hooks
-
-| Hook                  | Purpose                                           |
-| --------------------- | ------------------------------------------------- |
-| `useExamTimer`        | Countdown timer with auto-submit on timeout       |
-| `useBehaviorTracking` | Tracks tab switches and fullscreen exits          |
-| `useOnlineStatus`     | Monitors network connectivity                     |
-| `useSubmissionRetry`  | Retries pending exam submissions when back online |
-| `useDebouncedValue`   | Debounces search input to reduce re-renders       |
-
 ### Scoring Engine
 
 The scoring engine (`shared/exam/scoring.ts`) automatically grades submissions:
@@ -205,6 +189,58 @@ The scoring engine (`shared/exam/scoring.ts`) automatically grades submissions:
 - **Text** — Case-insensitive comparison against the sample answer (strips HTML tags); marked as "Pending Review" if no sample answer is defined
 - **Negative Marking** — Applies the exam's negative marking value for incorrect answers
 - **Skipped Questions** — Score 0 with no penalty
+
+### Data Architecture
+
+The app follows an **offline-first, client-side** data architecture using Zustand stores backed by `localStorage`, with React Query wired up for future backend integration.
+
+#### State Management — Zustand with Persistence
+
+| Store         | File                     | localStorage Key | Purpose                                                                          |
+| ------------- | ------------------------ | ---------------- | -------------------------------------------------------------------------------- |
+| **ExamStore** | `shared/exam/store.ts`   | `exam-store`     | Exams, submissions, drafts, pending retry queue                                  |
+| **AuthStore** | `features/auth/store.ts` | `auth-store`     | User session (8-hour expiry), syncs to `auth-role` cookie for Next.js middleware |
+
+#### Data Fetching — TanStack React Query
+
+Configured in `Providers/MainProviders.tsx` with 30s stale time and 5min garbage-collection window. Currently wraps mock data; designed to swap in real API calls without changing component code.
+
+#### Data Flow
+
+```text
+UI Component
+    ↓ calls hook
+Custom Hook (useExamTimer, useSubmissionRetry, useSearchAndPagination …)
+    ↓ reads/writes
+Zustand Store  ←→  localStorage (persist middleware)
+    ↓ (future)
+React Query  →  REST / GraphQL API
+```
+
+#### Offline-First Submission Pipeline
+
+```text
+Candidate submits exam
+    → Online?  ─── Yes ──→  Save to submissions[]
+    → No ────────────────→  Queue in pendingSubmissions[]
+                                  ↓
+                           useSubmissionRetry watches useOnlineStatus
+                                  ↓ (back online)
+                           Retry & move to submissions[]
+```
+
+#### Key Data Models (`shared/exam/types.ts`)
+
+| Type                | Description                                                |
+| ------------------- | ---------------------------------------------------------- |
+| `Exam`              | Title, duration, questions, slots, negative marking config |
+| `Question`          | Supports `radio` (MCQ), `checkbox`, and `text` types       |
+| `ExamSubmission`    | Candidate answers, score, behavioral stats                 |
+| `CandidateAnswer`   | Per-question response with selected options or text        |
+| `ExamDraft`         | Auto-saved in-progress answers (crash recovery)            |
+| `PendingSubmission` | Queued offline submission with retry metadata              |
+
+IDs use a collision-resistant `timestamp + random suffix` pattern (no backend UUID dependency).
 
 ---
 
@@ -216,8 +252,6 @@ The app uses mock authentication. Use these credentials to log in:
 | --------- | ------------------ | ------------ |
 | Employer  | employer@test.com  | employer123  |
 | Candidate | candidate@test.com | candidate123 |
-
----
 
 ## Additional Questions Answers:
 
@@ -234,8 +268,8 @@ Yes — I used the **Figma MCP** server with Claude Code to extract design token
 
 ### Offline Mode
 
-1. **Draft Auto-Save** — Answers persist to localStorage via Zustand. Candidates resume where they left off after a crash or tab close.
-2. **Network Detection** — `useOnlineStatus` hook shows an offline banner and continues saving locally.
+1. **Draft Auto-Save** — Answers persist to localStorage via Zustand; candidates resume where they left off after a crash or tab close.
+2. **Network Detection** — `useOnlineStatus` hook tracks connectivity and shows an offline banner on the exam screen.
 3. **Submission Retry** — Offline submissions queue in `pendingSubmissions` and auto-flush when back online via `useSubmissionRetry`.
 
 ---

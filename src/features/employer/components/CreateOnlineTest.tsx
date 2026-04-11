@@ -17,9 +17,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Check, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { toast } from "sonner";
 import type { QuestionType } from "@/shared/exam";
+import { Stepper } from "@/components/shared";
 import QuestionSetsStep from "./QuestionSetsStep";
 
 const basicInfoSchema = z
@@ -106,44 +107,10 @@ export default function CreateOnlineTest() {
               </div>
               {/* Stepper */}
               <div className=" flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`flex items-center gap-2 ${
-                      step >= 1 ? "text-primary" : "text-caption"
-                    }`}
-                  >
-                    <div
-                      className={`flex h-6 w-6 items-center justify-center rounded-full text-sm font-medium text-white ${
-                        step > 1
-                          ? "bg-primary"
-                          : step === 1
-                            ? "bg-primary"
-                            : "bg-divider"
-                      }`}
-                    >
-                      {step > 1 ? <Check className="h-3.5 w-3.5" /> : "1"}
-                    </div>
-                    <span className="text-sm font-medium">Basic Info</span>
-                  </div>
-
-                  <div className="h-px w-20 bg-divider" />
-
-                  <div
-                    className={`flex items-center gap-2 ${
-                      step >= 2 ? "text-primary" : "text-caption"
-                    }`}
-                  >
-                    <div
-                      className={`flex h-6 w-6 items-center justify-center rounded-full text-sm font-medium text-white ${
-                        step >= 2 ? "bg-primary" : "bg-divider"
-                      }`}
-                    >
-                      {step > 2 ? <Check className="h-3.5 w-3.5" /> : "2"}
-                    </div>
-                    <span className="text-sm font-medium">Questions</span>
-                  </div>
-                </div>
-
+                <Stepper
+                  steps={[{ label: "Basic Info" }, { label: "Questions" }]}
+                  currentStep={step}
+                />
                 <Button
                   variant="outline"
                   onClick={() => router.push("/employer/dashboard")}

@@ -4,8 +4,10 @@ import { useParams, useRouter } from "next/navigation";
 import { useExamStore } from "@/shared/exam";
 import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
+import { Stepper } from "@/components/shared";
 import QuestionSetsStep from "./QuestionSetsStep";
-import { FaCircleCheck } from "react-icons/fa6";
+
+const STEPS = [{ label: "Basic Info" }, { label: "Questions Sets" }];
 
 export default function ExamDetail() {
   const params = useParams();
@@ -45,25 +47,7 @@ export default function ExamDetail() {
 
           {/* Stepper */}
           <div className="mb-8 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 text-primary">
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-medium ">
-                  <FaCircleCheck className="size-full text-primary bg-white" />
-                </div>
-                <span className="text-sm font-medium text-foreground">
-                  Basic Info
-                </span>
-              </div>
-              <div className="h-px w-20 bg-divider" />
-              <div className="flex items-center gap-2 text-primary">
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-medium ">
-                  <FaCircleCheck className="size-full text-primary bg-white" />
-                </div>
-                <span className="text-sm font-medium text-foreground">
-                  Questions Sets
-                </span>
-              </div>
-            </div>
+            <Stepper steps={STEPS} currentStep={3} allCompleted />
             <Button
               variant="outline"
               onClick={() => router.push("/employer/dashboard")}
