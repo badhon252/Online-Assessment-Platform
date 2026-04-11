@@ -66,8 +66,8 @@ export default function Header({ title, centerText }: HeaderProps) {
 
         {/* Center: Title */}
         {(centerText || user?.role === "candidate") && (
-          <h1 className="text-lg font-semibold text-header-brand">
-            {centerText || "Online Assessment"}
+          <h1 className="text-lg font-semibold text-[#334155]">
+            {centerText || "Dashboard"}
           </h1>
         )}
 

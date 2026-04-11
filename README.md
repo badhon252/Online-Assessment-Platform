@@ -1,514 +1,221 @@
-# 🚀 Next.js Full-Stack Template
+# Online Assessment Platform
 
-A production-ready, opinionated **Next.js 16** template with a clean feature-driven architecture, authentication, typed API layer, and developer tooling pre-configured out of the box.
+A simplified Online Assessment Platform with **Employer** and **Candidate** panels. Built with Next.js 16, React 19, Zustand, and Tailwind CSS to demonstrate frontend development skills, component design, state management, and complex UI workflows.
+
+## Live Demo
+
+[https://quiz0412.vercel.app/](https://quiz0412.vercel.app/)
+
+## Video Recording
+
+[Watch the demo video](https://drive.google.com/drive/folders/110ODbR6g8zvMvzpNZs9TXK7FRmZ7mud2?usp=sharing)
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
+- [Features](#features)
 - [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Authentication](#authentication)
-- [API Layer](#api-layer)
-- [Feature Pattern](#feature-pattern)
-- [State Management](#state-management)
-- [Routing & Middleware](#routing--middleware)
-- [UI Components](#ui-components)
-- [Developer Tooling](#developer-tooling)
-- [Scripts Reference](#scripts-reference)
-- [Commit Convention](#commit-convention)
+- [Project Structure](#project-structure)
+- [Mock Credentials](#mock-credentials)
+- [Additional Questions](#additional-questions)
 
 ---
 
-## 🧰 Tech Stack
+## Features
 
-| Category         | Library / Tool                                 | Version        |
-| ---------------- | ---------------------------------------------- | -------------- |
-| Framework        | [Next.js](https://nextjs.org/)                 | 16.1.4         |
-| Language         | TypeScript                                     | ^5             |
-| Styling          | Tailwind CSS                                   | ^4             |
-| UI Components    | [Shadcn UI](https://ui.shadcn.com/) + Radix UI | Latest         |
-| Icons            | Lucide React                                   | ^0.553.0       |
-| Authentication   | [NextAuth.js](https://next-auth.js.org/)       | ^4.24          |
-| Data Fetching    | Axios + TanStack Query                         | ^1.13 / ^5.90  |
-| Forms            | React Hook Form + Zod                          | ^7.66 / ^3.25  |
-| State Management | Zustand                                        | ^5.0           |
-| Rich Text Editor | Tiptap                                         | ^3.17          |
-| Animations       | Framer Motion                                  | ^12            |
-| Notifications    | Sonner                                         | ^2.0           |
-| Testing          | Jest + Testing Library                         | ^30            |
-| Linting          | ESLint + Prettier                              | ^9 / ^3        |
-| Commit Hooks     | Husky + Lint-staged + Commitlint               | ^8 / ^16 / ^20 |
+### Employer Panel
 
----
+- **Login** — Mock authentication with email & password, redirects to dashboard on success
+- **Dashboard** — Displays exams in card format with exam name, candidates, question sets, exam slots, and a "View Candidates" button
+- **Create Online Test (Multi-Step Form)**
+  - **Step 1 — Basic Info**: Title, total candidates, total slots, question sets, question type, start/end time, duration
+  - **Step 2 — Question Sets**: Add/edit/delete questions via modal with support for Radio (MCQ), Checkbox, and Text question types
+- **Rich Text Editor** — Tiptap-based WYSIWYG editor for question titles and text-type answers (bold, italic, underline, headings, lists, code)
 
-## 📁 Project Structure
+### Candidate Panel
 
-```
-src/
-├── app/                        # Next.js App Router
-│   ├── api/
-│   │   └── auth/
-│   │       └── [...nextauth]/  # NextAuth route handler
-│   │           └── route.ts
-│   ├── layout.tsx              # Root layout with global providers
-│   ├── page.tsx                # Home page
-│   ├── globals.css             # Global styles
-│   └── not-found.tsx           # Custom 404 page
-│
-├── Providers/
-│   ├── MainProviders.tsx       # TanStack Query client provider
-│   └── Provider.tsx            # NextAuth SessionProvider
-│
-├── components/
-│   ├── ui/                     # Shadcn UI primitives (Button, Input, Dialog, etc.)
-│   └── shared/                 # Cross-feature shared components
-│
-├── features/
-│   ├── auth/
-│   │   └── api/
-│   │       └── refresh-token.api.ts  # Token refresh used by NextAuth
-│   └── sample-feature/         # Reference architecture — copy this for new features
-│       ├── api/                # API call functions (uses src/lib/api.ts)
-│       ├── components/         # Feature-specific UI components
-│       ├── hooks/              # TanStack Query custom hooks
-│       └── types.ts            # Feature TypeScript types
-│
-├── hooks/                      # Global reusable hooks
-│   └── readme.md
-│
-├── lib/
-│   ├── api.ts                  # Axios instance with auth interceptors
-│   ├── utils.ts                # Utility functions (cn, etc.)
-│   ├── indexed-db-storage.ts   # IndexedDB helpers
-│   └── readme.md
-│
-├── store/
-│   ├── ui.store.ts             # Global UI state (Zustand)
-│   └── readme.md
-│
-├── types/
-│   ├── next-auth.d.ts          # Extended NextAuth TypeScript types
-│   └── readme.md
-│
-├── tests/                      # Jest unit test files
-│
-└── proxy.ts                    # Next.js middleware for RBAC routing
-```
+- **Login** — Mock authentication with email & password
+- **Dashboard** — Displays available exams as cards showing duration, question count, negative marking, and a "Start" button
+- **Exam Screen**
+  - One question at a time navigation
+  - Timer countdown with auto-submit on timeout
+  - Manual submit option
+  - Rich text rendering for formatted questions
+  - Rich text editor for text-type answers
+- **Behavioral Tracking** — Tab switch detection and fullscreen exit tracking
+- **Offline Mode** — Draft answers saved to localStorage, auto-retry submission when connection returns
+
+### General
+
+- **Role-Based Access Control** — AuthGuard prevents unauthorized access between panels
+- **Debounced Search** — Efficient search with gradient-bordered searchbar across both dashboards
+- **Pagination** — Configurable items per page on both dashboards
+- **Persistent State** — Zustand with persist middleware stores all exam data in localStorage
 
 ---
 
-## ⚡ Getting Started
+## Tech Stack
+
+| Category           | Technology                       |
+| ------------------ | -------------------------------- |
+| Framework          | Next.js 16.1.4                   |
+| Language           | TypeScript 5                     |
+| UI Library         | React 19.2.3                     |
+| Styling            | Tailwind CSS 4                   |
+| UI Components      | Shadcn UI + Radix UI             |
+| State Management   | Zustand 5.0                      |
+| Forms              | React Hook Form 7 + Zod 3        |
+| Rich Text Editor   | Tiptap 3                         |
+| Icons              | Lucide React                     |
+| Authentication     | NextAuth.js 4.24 (mock)          |
+| Data Fetching      | TanStack React Query 5           |
+| Notifications      | Sonner 2.0                       |
+| Testing            | Jest 30 + Testing Library        |
+| Linting            | ESLint 9 + Prettier 3            |
+| Commit Conventions | Husky + Lint-staged + Commitlint |
+
+---
+
+## Getting Started
 
 ### Prerequisites
 
 - Node.js 18+
-- npm or pnpm
+- npm
 
-### 1. Clone the repository
-
-```bash
-git clone <your-repo-url>
-cd <project-folder>
-```
-
-### 2. Install dependencies
+### Installation
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/badhon252/Online-Assessment-Platform.git
+cd Online-Assessment-Platform
+
+# 2. Install dependencies
 npm install
-```
 
-### 3. Set up environment variables
-
-```bash
+# 3. Set up environment variables
 cp example.env.local .env.local
-```
+# Edit .env.local with your values (see below)
 
-Edit `.env.local` with your actual values (see [Environment Variables](#environment-variables)).
-
-### 4. Run the development server
-
-```bash
+# 4. Run the development server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
----
+### Environment Variables
 
-## 🔑 Environment Variables
+Create a `.env.local` file in the root directory:
 
-Copy `example.env.local` to `.env.local` and fill in the following:
-
-| Variable                 | Required | Description                                                                                |
-| ------------------------ | -------- | ------------------------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_API_URL`    | ✅       | Base URL of your backend REST API (e.g. `http://localhost:5001/api/v1`)                    |
-| `NEXTAUTH_SECRET`        | ✅       | A random secret string used to encrypt JWT sessions. Generate with: `openssl rand -hex 32` |
-| `NEXTAUTH_URL`           | ✅       | The canonical URL of your deployed app (e.g. `http://localhost:3000` for local)            |
-| `NEXT_PUBLIC_SOCKET_URL` | ⬜       | Optional WebSocket server URL                                                              |
-
-> **Security**: Never commit your `.env.local` file. It is already listed in `.gitignore`.
-
----
-
-## 🔐 Authentication
-
-Authentication is handled via **NextAuth.js v4** using its **Credentials Provider** strategy.
-
-### How It Works
-
-1. The user submits their email and password.
-2. NextAuth calls your backend `POST /auth/login` endpoint.
-3. On success, the user object and `accessToken` are stored in a JWT session.
-4. The JWT is automatically refreshed when it expires (1 hour default), via `POST /auth/refresh-access-token`.
-5. If the refresh fails, the session is destroyed and the user is signed out.
-
-### Session Shape
-
-The session is extended to include custom fields. The types are declared in `src/types/next-auth.d.ts`:
-
-```typescript
-session.user = {
-  id: string;
-  name: string;
-  email: string;
-  image: string;    // Maps to profileImage from backend
-  role: string;     // e.g. "ADMIN" | "USER"
-};
-session.accessToken  = string;
-session.refreshToken = string;
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+NEXTAUTH_SECRET=your-secret-key-here
+NEXTAUTH_URL=http://localhost:3000
 ```
 
-### Accessing the Session
+Generate a secret with: `openssl rand -hex 32`
 
-**Client-side (in a Client Component):**
+### Available Scripts
 
-```tsx
-"use client";
-import { useSession } from "next-auth/react";
-
-export default function MyComponent() {
-  const { data: session } = useSession();
-  // session.accessToken, session.user.role, etc.
-}
-```
-
-**Server-side (in a Server Component or API Route):**
-
-```tsx
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-
-const session = await getServerSession(authOptions);
-```
+| Script      | Command              | Description                     |
+| ----------- | -------------------- | ------------------------------- |
+| Development | `npm run dev`        | Start the dev server            |
+| Build       | `npm run build`      | Create a production build       |
+| Start       | `npm run start`      | Start the production server     |
+| Lint        | `npm run lint`       | Run ESLint                      |
+| Test        | `npm run test`       | Run Jest tests                  |
+| Type Check  | `npm run type-check` | TypeScript type validation      |
+| Commit      | `npm run commit`     | Interactive conventional commit |
 
 ---
 
-## 🌐 API Layer
-
-All HTTP requests go through the centralized **Axios instance** at `src/lib/api.ts`.
-
-### Features
-
-- **Auto-auth injection**: Every request automatically includes the `Bearer` token from the active NextAuth session.
-- **Auto-retry on 401**: If a request fails with a 401, it tries to use the refreshed token from the session and retries once.
-- **Auto-signout**: If the token refresh has failed (`RefreshAccessTokenError`), the user is immediately signed out and redirected to `/login`.
-
-### Usage
-
-```typescript
-import { api } from "@/lib/api";
-
-// Example GET request
-const response = await api.get("/users");
-
-// Example POST request
-const response = await api.post("/users", { name: "John" });
-```
-
-> **Note**: You never need to manually set `Authorization` headers. The interceptor handles it globally.
-
----
-
-## 🧩 Feature Pattern
-
-All business logic lives inside `src/features/`. Each feature is a self-contained module with a consistent internal structure. Use `src/features/sample-feature` as your starting point.
-
-### Structure
+## Project Structure
 
 ```
-src/features/your-feature/
-├── api/
-│   └── your-feature.api.ts   # Raw API call functions
+src/
+├── app/                          # Next.js App Router
+│   ├── api/auth/                 # NextAuth route handler
+│   ├── candidate/                # Candidate pages (dashboard, exam)
+│   ├── employer/                 # Employer pages (dashboard, test creation)
+│   ├── globals.css               # Global styles + design tokens
+│   └── layout.tsx                # Root layout
+│
 ├── components/
-│   └── YourComponent.tsx     # Feature UI components
-├── hooks/
-│   └── useYourFeature.ts     # TanStack Query hooks
-└── types.ts                  # TypeScript types for this feature
+│   ├── layout/                   # AppShell, Header, Footer
+│   └── ui/                       # Shadcn UI + Rich Text Editor/Display
+│
+├── features/
+│   ├── auth/                     # Authentication (store, guards)
+│   ├── candidate/
+│   │   ├── components/           # CandidateDashboard, ExamScreen
+│   │   └── hooks/                # useExamTimer, useBehaviorTracking,
+│   │                             # useOnlineStatus, useSubmissionRetry
+│   └── employer/
+│       └── components/           # EmployerDashboard, CreateOnlineTest,
+│                                 # AddQuestionModal, QuestionSetsStep
+│
+├── shared/
+│   ├── exam/                     # Exam types, Zustand store (shared state)
+│   └── hooks/                    # useDebouncedValue
+│
+└── lib/
+    └── utils.ts                  # Utility functions (cn)
 ```
 
-### Step-by-Step: Adding a New Feature
+### Key Custom Hooks
 
-**1. Define your types** (`types.ts`):
-
-```typescript
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-}
-```
-
-**2. Write your API function** (`api/users.api.ts`):
-
-```typescript
-import { api } from "@/lib/api";
-import { User } from "../types";
-
-export async function getUsers(): Promise<User[]> {
-  const res = await api.get("/users");
-  return res.data;
-}
-```
-
-**3. Create a TanStack Query hook** (`hooks/useUsers.ts`):
-
-```typescript
-import { useQuery } from "@tanstack/react-query";
-import { getUsers } from "../api/users.api";
-
-export function useUsers() {
-  return useQuery({
-    queryKey: ["users"],
-    queryFn: getUsers,
-  });
-}
-```
-
-**4. Consume in a component** (`components/UserList.tsx`):
-
-```tsx
-"use client";
-import { useUsers } from "../hooks/useUsers";
-
-export default function UserList() {
-  const { data, isLoading, error } = useUsers();
-
-  if (isLoading) return <p>Loading...</p>;
-  if (error) return <p>Error loading users.</p>;
-
-  return (
-    <ul>
-      {data?.map((user) => (
-        <li key={user.id}>{user.name}</li>
-      ))}
-    </ul>
-  );
-}
-```
-
-**5. Add a route** in `src/app/(your-group)/your-route/page.tsx` and import the component.
+| Hook                  | Purpose                                           |
+| --------------------- | ------------------------------------------------- |
+| `useExamTimer`        | Countdown timer with auto-submit on timeout       |
+| `useBehaviorTracking` | Tracks tab switches and fullscreen exits          |
+| `useOnlineStatus`     | Monitors network connectivity                     |
+| `useSubmissionRetry`  | Retries pending exam submissions when back online |
+| `useDebouncedValue`   | Debounces search input to reduce re-renders       |
 
 ---
 
-## 🗂️ State Management
+## Mock Credentials
 
-Global UI state is managed with **Zustand** in `src/store/`.
+The app uses mock authentication. Use these credentials to log in:
 
-### Adding a New Store
-
-```typescript
-// src/store/example.store.ts
-import { create } from "zustand";
-
-interface ExampleState {
-  count: number;
-  increment: () => void;
-}
-
-export const useExampleStore = create<ExampleState>((set) => ({
-  count: 0,
-  increment: () => set((state) => ({ count: state.count + 1 })),
-}));
-```
-
-> **Convention**: Keep stores small and focused. One store per concern (e.g. `ui.store.ts`, `sidebar.store.ts`).
+| Panel     | Email              | Password     |
+| --------- | ------------------ | ------------ |
+| Employer  | employer@test.com  | employer123  |
+| Candidate | candidate@test.com | candidate123 |
 
 ---
 
-## 🛡️ Routing & Middleware
+## Additional Questions
 
-The `src/proxy.ts` file is a **Next.js Middleware** that runs at the edge before any page renders. It handles **Role-Based Access Control (RBAC)**.
+### MCP (Model Context Protocol) Integration
 
-### Current Rules
+Yes, I have worked with MCP in this project. I used the **Figma MCP** server to bridge design and development:
 
-| Condition                                | Action                               |
-| ---------------------------------------- | ------------------------------------ |
-| Unauthenticated user visits `/dashboard` | Redirect to `/login?callbackUrl=...` |
-| Non-admin user visits `/dashboard`       | Redirect to `/`                      |
-| All other requests                       | `next()` — passes through            |
+- **What I used**: The Figma MCP server integrated with Claude Code, which provides tools like `get_design_context`, `get_screenshot`, and `get_metadata` to read Figma designs directly during development.
+- **What I accomplished**: Used Figma MCP to extract design tokens (colors, spacing, typography) from the Figma design file and translate them into the CSS custom properties used throughout the app (see `globals.css`). This ensured pixel-accurate implementation of the UI design, including the gradient-bordered searchbar, card layouts, and color scheme.
+- **How MCP could be further used**: A Supabase MCP could replace the mock localStorage-based backend with a real database, enabling the MCP to generate database schemas, queries, and API routes directly from the data model. This would turn the mock assessment platform into a production-ready application without manually writing backend code.
 
-### Customizing Routes
+### AI Tools for Development
 
-Edit the matcher in `src/proxy.ts` to control which paths trigger the middleware:
+I used the following AI tools to speed up frontend development:
 
-```typescript
-export const config = {
-  matcher: [
-    "/((?!api|_next/static|_next/image|assets|favicon.ico|sitemap.xml|robots.txt).*)",
-  ],
-};
-```
+- **Claude Code (CLI)** — Primary development tool. Used for scaffolding components, implementing complex features like the exam timer and behavior tracking system, debugging issues, and writing the rich text editor integration. Claude Code's ability to read the full codebase context made it effective for maintaining consistency across the project.
+- **GitHub Copilot** — Used for inline code completion, especially for repetitive patterns like form fields, Tailwind class names, and TypeScript type definitions.
 
-### Adding Route Groups
+**Recommended workflow**: Start with Claude Code for architecture decisions and complex feature implementation, use Copilot for inline completions during day-to-day coding, and leverage MCP integrations (Figma, Supabase) to bridge design-to-code and backend-to-frontend gaps.
 
-Create a folder with parentheses in `src/app/` to group routes without affecting the URL:
+### Offline Mode
 
-```
-src/app/
-├── (dashboard)/
-│   └── dashboard/
-│       └── page.tsx    →  URL: /dashboard
-├── (auth)/
-│   └── login/
-│       └── page.tsx    →  URL: /login
-```
+The app implements offline mode for candidates taking exams:
+
+1. **Draft Auto-Save** — Every answer change and navigation is automatically saved to localStorage via Zustand's `persist` middleware. If the browser crashes or the tab closes, the candidate resumes from where they left off.
+
+2. **Network Detection** — The `useOnlineStatus` hook monitors `navigator.onLine` and listens for `online`/`offline` events. When offline, a warning banner appears: _"You are offline. Your answers are being saved locally and will sync when your connection returns."_
+
+3. **Submission Retry Queue** — When the candidate submits while offline, the submission payload is added to a `pendingSubmissions` queue in the store (via `addPendingSubmission`). The `useSubmissionRetry` hook watches for the network to come back online and automatically flushes all pending submissions.
+
+4. **Resilient UX** — The candidate can continue answering questions without interruption while offline. No data is lost, and the experience is seamless whether online or offline.
 
 ---
-
-## 🎨 UI Components
-
-All primitive UI components come from **Shadcn UI** and live in `src/components/ui/`.
-
-### Available Components
-
-| Component       | Description                                          |
-| --------------- | ---------------------------------------------------- |
-| `Button`        | Multi-variant button (default, outline, ghost, etc.) |
-| `Input`         | Styled form input                                    |
-| `Label`         | Accessible form label                                |
-| `Dialog`        | Modal dialog                                         |
-| `Select`        | Dropdown select                                      |
-| `Checkbox`      | Accessible checkbox                                  |
-| `Avatar`        | User avatar with fallback                            |
-| `Dropdown Menu` | Context/dropdown menus                               |
-| `Accordion`     | Collapsible accordion panels                         |
-| And more...     | Run `npx shadcn add <component>` to add more         |
-
-### Adding a New Shadcn Component
-
-```bash
-npx shadcn add <component-name>
-# e.g.
-npx shadcn add sheet
-npx shadcn add calendar
-```
-
----
-
-## 🛠️ Developer Tooling
-
-### ESLint
-
-Configured in `eslint.config.mjs`. Extends `eslint-config-next`.
-
-```bash
-npm run lint
-```
-
-### Prettier
-
-Config in `.prettierrc`. Auto-formats on commit via lint-staged.
-
-```bash
-# Format all files manually
-npx prettier --write .
-```
-
-### Husky + Lint-staged
-
-Pre-commit hooks auto-run linting on staged files before every commit.
-
-Config in `.lintstagedrc.json` and `.lintstagedrc`.
-
-### Jest
-
-Unit and integration tests live in `src/tests/`.
-
-```bash
-npm run test         # Run all tests once
-npm run test:watch   # Run tests in watch mode
-```
-
-### TypeScript Type Checking
-
-```bash
-npm run type-check   # Runs tsc --noEmit
-```
-
----
-
-## 📜 Scripts Reference
-
-| Script      | Command              | Description                          |
-| ----------- | -------------------- | ------------------------------------ |
-| Development | `npm run dev`        | Start the dev server with Webpack    |
-| Build       | `npm run build`      | Create an optimized production build |
-| Start       | `npm run start`      | Start the production server          |
-| Lint        | `npm run lint`       | Run ESLint                           |
-| Test        | `npm run test`       | Run Jest tests                       |
-| Test Watch  | `npm run test:watch` | Run tests in watch mode              |
-| Type Check  | `npm run type-check` | TypeScript type validation           |
-| Commit      | `npm run commit`     | Interactive commit with Commitizen   |
-
----
-
-## 📝 Commit Convention
-
-This project enforces **Conventional Commits** via `Commitlint`. Every commit message must follow the format:
-
-```
-<type>: <subject>
-```
-
-### Allowed Types
-
-| Type       | When to Use                               |
-| ---------- | ----------------------------------------- |
-| `feat`     | A new feature                             |
-| `fix`      | A bug fix                                 |
-| `docs`     | Documentation changes only                |
-| `style`    | Code style / formatting (no logic change) |
-| `refactor` | Code refactoring (no feature or bug fix)  |
-| `test`     | Adding or updating tests                  |
-| `build`    | Build system or dependency changes        |
-| `chore`    | Maintenance tasks                         |
-| `ci`       | CI/CD configuration changes               |
-| `perf`     | Performance improvements                  |
-| `revert`   | Reverting a previous commit               |
-| `security` | Security-related changes                  |
-
-### Examples
-
-```bash
-feat: add user profile page
-fix: resolve token expiry loop on 401
-docs: update environment variable guide
-refactor: extract api calls into feature module
-```
-
-### Using Commitizen (Interactive)
-
-```bash
-npm run commit
-```
-
-This launches an interactive CLI to guide you through writing a valid commit message.
-
----
-
-## 📄 License
-
-This project is a starter template. You are free to use, modify, and distribute it.
