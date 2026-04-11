@@ -47,9 +47,16 @@ export default function EmployerDashboard() {
       <div className="mx-auto max-w-[1440px] px-6 py-8">
         {/* Top bar */}
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold text-heading">Online Tests</h2>
+          <h2 className="text-2xl font-semibold text-heading ">Online Tests</h2>
           <div className="flex items-center gap-4">
-            <div className="relative">
+            <div
+              className="relative flex w-[621px] items-center justify-between rounded-lg p-px"
+              style={{
+                background:
+                  "linear-gradient(90.22deg, #A086F7 0.84%, #ECDBFF 15.72%, #BAA9F2 74.13%, #B199FF 100%)",
+                boxShadow: "2px 2px 6px 0px #497BF13D",
+              }}
+            >
               <Input
                 placeholder="Search by exam title"
                 value={search}
@@ -57,9 +64,9 @@ export default function EmployerDashboard() {
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                className="h-10 w-72 pr-10"
+                className="h-12 w-full rounded-lg border-0 bg-white px-3 py-2 pr-12"
               />
-              <button className="absolute right-0 top-0 flex h-10 w-10 items-center justify-center rounded-r-md  text-primary-foreground">
+              <button className="absolute right-px top-px flex h-[calc(100%-2px)] w-12 items-center justify-center rounded-r-[7px] text-primary-foreground">
                 <Image
                   src="/images/ai-search.svg"
                   fill

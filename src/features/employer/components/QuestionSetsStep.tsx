@@ -5,6 +5,7 @@ import { useExamStore } from "@/shared/exam";
 import { Button } from "@/components/ui/button";
 import { CheckCircle } from "lucide-react";
 import type { Question } from "@/shared/exam";
+import RichTextDisplay from "@/components/ui/rich-text-display";
 import AddQuestionModal from "./AddQuestionModal";
 import Link from "next/link";
 
@@ -60,7 +61,10 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
                 </div>
               </div>
 
-              <p className="mb-4 font-medium text-heading">{question.title}</p>
+              <RichTextDisplay
+                html={question.title}
+                className="mb-4 font-medium text-heading"
+              />
 
               {/* Options */}
               {question.type !== "text" && (
@@ -88,7 +92,7 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
               {/* Text answer display */}
               {question.type === "text" && question.correctAnswer && (
                 <div className="rounded-lg border bg-surface-hover p-3 text-sm text-body">
-                  {question.correctAnswer}
+                  <RichTextDisplay html={question.correctAnswer} />
                 </div>
               )}
 

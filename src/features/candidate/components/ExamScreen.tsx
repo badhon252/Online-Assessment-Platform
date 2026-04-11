@@ -12,6 +12,8 @@ import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { CheckCircle, Clock, WifiOff, XCircle } from "lucide-react";
+import RichTextDisplay from "@/components/ui/rich-text-display";
+import RichTextEditor from "@/components/ui/rich-text-editor";
 import type { CandidateAnswer } from "@/shared/exam";
 
 type ExamState = "active" | "timeout" | "completed";
@@ -282,9 +284,10 @@ export default function ExamScreen() {
 
         {/* Question card */}
         <div className="rounded-xl border bg-white p-6">
-          <p className="mb-6 text-base font-semibold">
-            Q{currentIndex + 1}. {currentQuestion.title}
-          </p>
+          <div className="mb-6 text-base font-semibold flex items-center gap-2">
+            <span>Q{currentIndex + 1}. </span>
+            <RichTextDisplay html={currentQuestion.title} className="inline" />
+          </div>
 
           {/* Radio options */}
           {currentQuestion.type === "radio" && (
@@ -345,14 +348,12 @@ export default function ExamScreen() {
 
           {/* Text answer */}
           {currentQuestion.type === "text" && (
-            <div className="rounded-lg border p-3">
-              <textarea
-                value={(answers[currentQuestion.id] as string) || ""}
-                onChange={(e) => handleTextChange(e.target.value)}
-                placeholder="Type questions here.."
-                className="min-h-[120px] w-full resize-none text-sm outline-none"
-              />
-            </div>
+            <RichTextEditor
+              content={(answers[currentQuestion.id] as string) || ""}
+              onChange={handleTextChange}
+              placeholder="Type your answer here..."
+              editorClassName="min-h-[120px]"
+            />
           )}
 
           {/* Actions */}

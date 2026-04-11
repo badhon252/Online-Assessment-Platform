@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/select";
 import { Trash2, Plus } from "lucide-react";
 import { toast } from "sonner";
+import RichTextEditor from "@/components/ui/rich-text-editor";
 import type { Question, QuestionOption, QuestionType } from "@/shared/exam";
 
 interface AddQuestionModalProps {
@@ -235,14 +236,12 @@ function QuestionFormContent({
       </DialogHeader>
 
       {/* Question Title */}
-      <div className="rounded-lg border bg-surface-hover p-3">
-        <textarea
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Enter your question here..."
-          className="min-h-[60px] w-full resize-none bg-transparent text-sm outline-none"
-        />
-      </div>
+      <RichTextEditor
+        content={title}
+        onChange={setTitle}
+        placeholder="Enter your question here..."
+        editorClassName="min-h-[60px]"
+      />
 
       {/* Options (for radio/checkbox) */}
       {type !== "text" && (
@@ -296,14 +295,12 @@ function QuestionFormContent({
 
       {/* Text answer */}
       {type === "text" && (
-        <div className="rounded-lg border bg-surface-hover p-3">
-          <textarea
-            value={textAnswer}
-            onChange={(e) => setTextAnswer(e.target.value)}
-            placeholder="Sample answer (optional)..."
-            className="min-h-[80px] w-full resize-none bg-transparent text-sm outline-none"
-          />
-        </div>
+        <RichTextEditor
+          content={textAnswer}
+          onChange={setTextAnswer}
+          placeholder="Sample answer (optional)..."
+          editorClassName="min-h-[80px]"
+        />
       )}
 
       {/* Buttons */}

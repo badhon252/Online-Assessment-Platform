@@ -8,7 +8,6 @@ import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  Search,
   Clock,
   FileText,
   XCircle,
@@ -17,6 +16,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const ITEMS_PER_PAGE_OPTIONS = [4, 8, 12];
 
@@ -54,7 +54,14 @@ export default function CandidateDashboard() {
         {/* Top bar */}
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-2xl font-semibold text-heading">Online Tests</h2>
-          <div className="relative">
+          <div
+            className="relative flex w-[621px] items-center justify-between rounded-lg p-px"
+            style={{
+              background:
+                "linear-gradient(90.22deg, #A086F7 0.84%, #ECDBFF 15.72%, #BAA9F2 74.13%, #B199FF 100%)",
+              boxShadow: "2px 2px 6px 0px #497BF13D",
+            }}
+          >
             <Input
               placeholder="Search by exam title"
               value={search}
@@ -62,10 +69,15 @@ export default function CandidateDashboard() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="h-10 w-72 pr-10"
+              className="h-12 w-full rounded-lg border-0 bg-white px-3 py-2 pr-12"
             />
-            <button className="absolute right-0 top-0 flex h-10 w-10 items-center justify-center rounded-r-md bg-primary text-primary-foreground">
-              <Search className="h-4 w-4" />
+            <button className="absolute right-px top-px flex h-[calc(100%-2px)] w-12 items-center justify-center rounded-r-[7px] text-primary-foreground">
+              <Image
+                src="/images/ai-search.svg"
+                fill
+                alt="search icon"
+                className="p-1"
+              />
             </button>
           </div>
         </div>
@@ -81,7 +93,7 @@ export default function CandidateDashboard() {
                     key={exam.id}
                     className="rounded-xl border bg-white p-5 shadow-sm"
                   >
-                    <h3 className="mb-4 text-base font-semibold text-heading">
+                    <h3 className="mb-4 text-xl font-semibold text-heading">
                       {exam.title}
                     </h3>
                     <div className="mb-4 flex items-center gap-6 text-sm text-body">
@@ -111,7 +123,7 @@ export default function CandidateDashboard() {
                       <Button
                         variant="outline"
                         disabled
-                        className="border-success text-success"
+                        className="border-success text-success text-sm"
                       >
                         Completed
                       </Button>
@@ -119,7 +131,7 @@ export default function CandidateDashboard() {
                       <Link href={`/candidate/exam/${exam.id}`}>
                         <Button
                           variant="outline"
-                          className="border-primary text-primary hover:bg-primary-light"
+                          className="border-primary text-primary font-semibold hover:bg-primary-light text-sm w-[140px]"
                         >
                           Start
                         </Button>
@@ -161,7 +173,7 @@ export default function CandidateDashboard() {
                   {perPage} <ChevronUp className="h-3 w-3" />
                 </button>
                 {showPerPageDropdown && (
-                  <div className="absolute bottom-full right-0 mb-1 rounded border bg-white shadow-md">
+                  <div className="absolute bottom-full right-0 mb-1 rounded bg-white shadow-md">
                     {ITEMS_PER_PAGE_OPTIONS.map((n) => (
                       <button
                         key={n}
