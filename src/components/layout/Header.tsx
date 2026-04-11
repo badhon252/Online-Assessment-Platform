@@ -50,7 +50,7 @@ export default function Header({ title, centerText }: HeaderProps) {
         {/* Left: Logo */}
         <div className="flex items-center gap-4">
           <Image
-            src="/logo.svg"
+            src="/images/logo.svg"
             alt="Logo"
             width={116}
             height={32}
@@ -66,9 +66,7 @@ export default function Header({ title, centerText }: HeaderProps) {
 
         {/* Center: Title */}
         {(centerText || user?.role === "candidate") && (
-          <h1 className="text-lg font-semibold text-[#334155]">
-            {centerText || "Dashboard"}
-          </h1>
+          <h1 className="text-lg font-semibold text-[#334155]">{centerText}</h1>
         )}
 
         {/* Right: User menu or spacer */}

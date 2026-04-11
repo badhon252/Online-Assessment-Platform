@@ -11,10 +11,11 @@ import { useSubmissionRetry } from "@/features/candidate/hooks/useSubmissionRetr
 import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { CheckCircle, Clock, WifiOff, XCircle } from "lucide-react";
+import { Clock, WifiOff, XCircle } from "lucide-react";
 import RichTextDisplay from "@/components/ui/rich-text-display";
 import RichTextEditor from "@/components/ui/rich-text-editor";
 import type { CandidateAnswer } from "@/shared/exam";
+import { FaCircleCheck } from "react-icons/fa6";
 
 type ExamState = "active" | "timeout" | "completed";
 
@@ -140,7 +141,7 @@ export default function ExamScreen() {
 
   useEffect(() => {
     if (exam && user && hasSubmitted(examId, user.id)) {
-      router.replace("/candidate/dashboard");
+      router.replace(`/candidate/exam/${examId}/results`);
     }
   }, [user, exam, examId, hasSubmitted, router]);
 
@@ -220,9 +221,11 @@ export default function ExamScreen() {
                 </p>
                 <Button
                   variant="outline"
-                  onClick={() => router.push("/candidate/dashboard")}
+                  onClick={() =>
+                    router.push(`/candidate/exam/${examId}/results`)
+                  }
                 >
-                  Back to Dashboard
+                  View Results
                 </Button>
               </div>
             </DialogContent>
@@ -238,7 +241,7 @@ export default function ExamScreen() {
       <AppShell>
         <div className="mx-auto max-w-[1440px] px-6 py-16">
           <div className="flex flex-col items-center justify-center rounded-xl border bg-white py-16">
-            <CheckCircle className="mb-4 h-16 w-16 text-info" />
+            <FaCircleCheck className="mb-4 h-16 w-16 text-info" />
             <h3 className="mb-2 text-xl font-semibold">Test Completed</h3>
             <p className="mb-6 text-center text-sm text-body">
               Congratulations! {user.name}, You have completed your{" "}
@@ -247,9 +250,9 @@ export default function ExamScreen() {
             </p>
             <Button
               variant="outline"
-              onClick={() => router.push("/candidate/dashboard")}
+              onClick={() => router.push(`/candidate/exam/${examId}/results`)}
             >
-              Back to Dashboard
+              View Results
             </Button>
           </div>
         </div>

@@ -4,8 +4,8 @@ import { useParams, useRouter } from "next/navigation";
 import { useExamStore } from "@/shared/exam";
 import AppShell from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
-import { CheckCircle } from "lucide-react";
 import QuestionSetsStep from "./QuestionSetsStep";
+import { FaCircleCheck } from "react-icons/fa6";
 
 export default function ExamDetail() {
   const params = useParams();
@@ -36,7 +36,7 @@ export default function ExamDetail() {
   return (
     <AppShell headerTitle="Online Test">
       <div className="mx-auto max-w-[1440px] px-6 py-8">
-        <div className="rounded-xl border bg-white p-6 shadow-sm">
+        <div className="rounded-xl border bg-white p-6">
           <div className="mb-6 flex items-center justify-between">
             <h2 className="text-xl font-semibold text-heading">
               Manage Online Test
@@ -47,17 +47,21 @@ export default function ExamDetail() {
           <div className="mb-8 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2 text-primary">
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-medium text-white">
-                  <CheckCircle className="h-3.5 w-3.5" />
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-medium ">
+                  <FaCircleCheck className="size-full text-primary bg-white" />
                 </div>
-                <span className="text-sm font-medium">Basic Info</span>
+                <span className="text-sm font-medium text-foreground">
+                  Basic Info
+                </span>
               </div>
               <div className="h-px w-20 bg-divider" />
               <div className="flex items-center gap-2 text-primary">
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-medium text-white">
-                  <CheckCircle className="h-3.5 w-3.5" />
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-medium ">
+                  <FaCircleCheck className="size-full text-primary bg-white" />
                 </div>
-                <span className="text-sm font-medium">Questions Sets</span>
+                <span className="text-sm font-medium text-foreground">
+                  Questions Sets
+                </span>
               </div>
             </div>
             <Button
@@ -67,10 +71,9 @@ export default function ExamDetail() {
               Back to Dashboard
             </Button>
           </div>
-
-          {/* Question Sets management */}
-          <QuestionSetsStep examId={examId} />
         </div>
+        {/* Question Sets management */}
+        <QuestionSetsStep examId={examId} />
       </div>
     </AppShell>
   );

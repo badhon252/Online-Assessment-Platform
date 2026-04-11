@@ -38,6 +38,10 @@ interface ExamStore {
   submitExam: (submission: Omit<ExamSubmission, "submittedAt">) => void;
   getExamById: (id: string) => Exam | undefined;
   hasSubmitted: (examId: string, candidateId: string) => boolean;
+  getSubmission: (
+    examId: string,
+    candidateId: string,
+  ) => ExamSubmission | undefined;
 
   // Draft auto-save
   saveDraft: (draft: Omit<ExamDraft, "updatedAt">) => void;
@@ -146,6 +150,12 @@ export const useExamStore = create<ExamStore>()(
 
       hasSubmitted: (examId, candidateId) => {
         return get().submissions.some(
+          (s) => s.examId === examId && s.candidateId === candidateId,
+        );
+      },
+
+      getSubmission: (examId, candidateId) => {
+        return get().submissions.find(
           (s) => s.examId === examId && s.candidateId === candidateId,
         );
       },

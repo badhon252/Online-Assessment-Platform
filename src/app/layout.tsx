@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "Simplified online assessment platform for employers and candidates.",
   icons: {
-    icon: "/logo.svg",
+    icon: "/images/logo.svg",
   },
 };
 
@@ -28,7 +28,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} antialiased`}>
         <MainProviders>{children}</MainProviders>
-        <Toaster position="top-right" closeButton />
+        <Toaster position="top-right" richColors closeButton />
       </body>
     </html>
   );

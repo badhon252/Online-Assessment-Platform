@@ -3,11 +3,10 @@
 import { useState } from "react";
 import { useExamStore } from "@/shared/exam";
 import { Button } from "@/components/ui/button";
-import { CheckCircle } from "lucide-react";
 import type { Question } from "@/shared/exam";
 import RichTextDisplay from "@/components/ui/rich-text-display";
 import AddQuestionModal from "./AddQuestionModal";
-import Link from "next/link";
+import { FaCircleCheck } from "react-icons/fa6";
 
 interface QuestionSetsStepProps {
   examId: string;
@@ -45,44 +44,53 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
   };
 
   return (
-    <div>
+    <div className="mx-auto max-w-[954px]">
       {/* Questions list */}
       {exam.questions.length > 0 ? (
-        <div className="space-y-6">
+        <div className="">
           {exam.questions.map((question, index) => (
-            <div key={question.id} className="rounded-lg border bg-white p-5">
-              <div className="mb-3 flex items-center justify-between">
-                <h4 className="text-sm font-semibold text-heading">
+            <div
+              key={question.id}
+              className={`p-8 rounded-xl bg-white my-6 ${
+                index !== exam.questions.length - 1 ? "border-b " : ""
+              }`}
+            >
+              {/* Question header */}
+              <div className="mb-5 flex items-center justify-between border-b pb-4">
+                <h4 className="text-base font-semibold text-heading">
                   Question {index + 1}
                 </h4>
-                <div className="flex items-center gap-3 text-xs text-body">
-                  <span>{getTypeLabel(question.type)}</span>
-                  <span>{question.score} pt</span>
+                <div className="flex items-center text-sm text-body gap-4">
+                  <span className="border-r border-gray-300 px-3 leading-none border rounded-xl p-2">
+                    {getTypeLabel(question.type)}
+                  </span>
+                  <span className="pl-3 leading-none border rounded-xl p-2">
+                    {question.score} pt
+                  </span>
                 </div>
               </div>
 
+              {/* Question title */}
               <RichTextDisplay
                 html={question.title}
-                className="mb-4 font-medium text-heading"
+                className="mb-5 font-semibold text-heading"
               />
 
-              {/* Options */}
+              {/* Options for radio/checkbox */}
               {question.type !== "text" && (
                 <div className="space-y-2">
                   {question.options.map((opt) => (
                     <div
                       key={opt.id}
-                      className={`flex items-center justify-between rounded-lg border px-4 py-2.5 text-sm ${
-                        opt.isCorrect
-                          ? "border-success-border bg-success-light"
-                          : "border-divider"
+                      className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm ${
+                        opt.isCorrect ? "bg-[#F3F4F6]" : ""
                       }`}
                     >
                       <span>
                         {opt.label}. {opt.text}
                       </span>
                       {opt.isCorrect && (
-                        <CheckCircle className="h-5 w-5 text-success" />
+                        <FaCircleCheck className="h-5 w-5 text-success" />
                       )}
                     </div>
                   ))}
@@ -91,13 +99,13 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
 
               {/* Text answer display */}
               {question.type === "text" && question.correctAnswer && (
-                <div className="rounded-lg border bg-surface-hover p-3 text-sm text-body">
+                <div className="text-sm leading-relaxed text-body">
                   <RichTextDisplay html={question.correctAnswer} />
                 </div>
               )}
 
               {/* Actions */}
-              <div className="mt-4 flex items-center justify-between">
+              <div className="mt-6 flex items-center justify-between border-t pt-4">
                 <button
                   onClick={() => handleEdit(question)}
                   className="text-sm font-medium text-primary hover:underline"
@@ -117,21 +125,15 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
       ) : null}
 
       {/* Add Question button */}
-      <Button
-        onClick={handleAddNew}
-        className="mt-6 h-12 w-full bg-primary text-base text-primary-foreground hover:bg-primary-hover"
-      >
-        Add Question
-      </Button>
-
-      {/* Back to Dashboard */}
-      {exam.questions.length > 0 && (
-        <div className="mt-4 flex justify-center">
-          <Link href="/employer/dashboard">
-            <Button variant="outline">Back to Dashboard</Button>
-          </Link>
-        </div>
-      )}
+      <div className="bg-white px-4 rounded-xl">
+        {" "}
+        <Button
+          onClick={handleAddNew}
+          className="mt-8 h-12 w-full rounded-lg bg-primary text-base text-primary-foreground hover:bg-primary-hover"
+        >
+          Add Question
+        </Button>
+      </div>
 
       {/* Modal */}
       <AddQuestionModal

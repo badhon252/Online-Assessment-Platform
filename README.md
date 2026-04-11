@@ -32,18 +32,27 @@ A simplified Online Assessment Platform with **Employer** and **Candidate** pane
 - **Create Online Test (Multi-Step Form)**
   - **Step 1 — Basic Info**: Title, total candidates, total slots, question sets, question type, start/end time, duration
   - **Step 2 — Question Sets**: Add/edit/delete questions via modal with support for Radio (MCQ), Checkbox, and Text question types
+- **Time Validation** — Start time must be in the future, end time must be after start time
 - **Rich Text Editor** — Tiptap-based WYSIWYG editor for question titles and text-type answers (bold, italic, underline, headings, lists, code)
 
 ### Candidate Panel
 
 - **Login** — Mock authentication with email & password
-- **Dashboard** — Displays available exams as cards showing duration, question count, negative marking, and a "Start" button
+- **Dashboard** — Displays available exams as cards showing duration, question count, negative marking, and "Start" or "View Results" buttons
 - **Exam Screen**
   - One question at a time navigation
   - Timer countdown with auto-submit on timeout
   - Manual submit option
   - Rich text rendering for formatted questions
   - Rich text editor for text-type answers
+- **Exam Results**
+  - Score overview with percentage, total points, and color-coded performance indicator
+  - Stats breakdown: correct, incorrect, skipped, and pending review counts
+  - Question-by-question review showing candidate answers vs. correct answers
+  - Negative marking applied for incorrect answers
+  - Text questions without sample answers marked as "Pending Review"
+  - Behavioral stats summary (tab switches, fullscreen exits)
+  - Accessible from the dashboard ("View Results") or immediately after submission
 - **Behavioral Tracking** — Tab switch detection and fullscreen exit tracking
 - **Offline Mode** — Draft answers saved to localStorage, auto-retry submission when connection returns
 
@@ -68,7 +77,7 @@ A simplified Online Assessment Platform with **Employer** and **Candidate** pane
 | State Management   | Zustand 5.0                      |
 | Forms              | React Hook Form 7 + Zod 3        |
 | Rich Text Editor   | Tiptap 3                         |
-| Icons              | Lucide React                     |
+| Icons              | Lucide React + React Icons       |
 | Authentication     | NextAuth.js 4.24 (mock)          |
 | Data Fetching      | TanStack React Query 5           |
 | Notifications      | Sonner 2.0                       |
@@ -137,7 +146,7 @@ Generate a secret with: `openssl rand -hex 32`
 src/
 ├── app/                          # Next.js App Router
 │   ├── api/auth/                 # NextAuth route handler
-│   ├── candidate/                # Candidate pages (dashboard, exam)
+│   ├── candidate/                # Candidate pages (dashboard, exam, results)
 │   ├── employer/                 # Employer pages (dashboard, test creation)
 │   ├── globals.css               # Global styles + design tokens
 │   └── layout.tsx                # Root layout
@@ -149,7 +158,7 @@ src/
 ├── features/
 │   ├── auth/                     # Authentication (store, guards)
 │   ├── candidate/
-│   │   ├── components/           # CandidateDashboard, ExamScreen
+│   │   ├── components/           # CandidateDashboard, ExamScreen, ExamResults
 │   │   └── hooks/                # useExamTimer, useBehaviorTracking,
 │   │                             # useOnlineStatus, useSubmissionRetry
 │   └── employer/
@@ -157,12 +166,25 @@ src/
 │                                 # AddQuestionModal, QuestionSetsStep
 │
 ├── shared/
-│   ├── exam/                     # Exam types, Zustand store (shared state)
+│   ├── exam/                     # Exam types, Zustand store, scoring engine
 │   └── hooks/                    # useDebouncedValue
 │
 └── lib/
     └── utils.ts                  # Utility functions (cn)
 ```
+
+### Key Routes
+
+| Route                          | Panel     | Description               |
+| ------------------------------ | --------- | ------------------------- |
+| `/employer/login`              | Employer  | Login page                |
+| `/employer/dashboard`          | Employer  | Exam management dashboard |
+| `/employer/test/create`        | Employer  | Multi-step test creation  |
+| `/employer/test/[id]`          | Employer  | Exam detail / edit        |
+| `/candidate/login`             | Candidate | Login page                |
+| `/candidate/dashboard`         | Candidate | Available exams list      |
+| `/candidate/exam/[id]`         | Candidate | Active exam screen        |
+| `/candidate/exam/[id]/results` | Candidate | Score & question review   |
 
 ### Key Custom Hooks
 
@@ -173,6 +195,16 @@ src/
 | `useOnlineStatus`     | Monitors network connectivity                     |
 | `useSubmissionRetry`  | Retries pending exam submissions when back online |
 | `useDebouncedValue`   | Debounces search input to reduce re-renders       |
+
+### Scoring Engine
+
+The scoring engine (`shared/exam/scoring.ts`) automatically grades submissions:
+
+- **Radio (MCQ)** — Matches selected option against the correct option
+- **Checkbox** — Compares the full set of selected options against all correct options
+- **Text** — Case-insensitive comparison against the sample answer (strips HTML tags); marked as "Pending Review" if no sample answer is defined
+- **Negative Marking** — Applies the exam's negative marking value for incorrect answers
+- **Skipped Questions** — Score 0 with no penalty
 
 ---
 
@@ -187,7 +219,7 @@ The app uses mock authentication. Use these credentials to log in:
 
 ---
 
-## Additional Questions
+## Additional Questions Answers:
 
 ### MCP (Model Context Protocol) Integration
 

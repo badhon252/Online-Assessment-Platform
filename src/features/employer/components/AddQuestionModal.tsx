@@ -200,7 +200,10 @@ function QuestionFormContent({
   };
 
   return (
-    <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+    <DialogContent
+      showCloseButton={false}
+      className="max-h-[90vh] overflow-y-auto sm:max-w-2xl"
+    >
       <DialogHeader>
         <DialogTitle className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -231,6 +234,12 @@ function QuestionFormContent({
                 <SelectItem value="text">Text</SelectItem>
               </SelectContent>
             </Select>
+            <button
+              onClick={onClose}
+              className="flex h-8 w-8 items-center justify-center rounded-md text-caption hover:bg-surface-hover hover:text-danger"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
           </div>
         </DialogTitle>
       </DialogHeader>

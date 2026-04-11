@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="flex items-center gap-2 text-sm">
           <span className="text-white text-xl font-normal">Powered by</span>
           <Image
-            src="/logo.svg"
+            src="/images/logo.svg"
             alt="Logo"
             width={100}
             height={28}

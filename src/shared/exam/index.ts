@@ -1,4 +1,5 @@
 export { useExamStore } from "./store";
+export { calculateExamResult } from "./scoring";
 export type {
   QuestionType,
   QuestionOption,
@@ -11,3 +12,4 @@ export type {
   ExamDraft,
   PendingSubmission,
 } from "./types";
+export type { QuestionResult, ExamResult } from "./scoring";

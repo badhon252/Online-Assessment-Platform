@@ -120,13 +120,14 @@ export default function CandidateDashboard() {
                       </span>
                     </div>
                     {submitted ? (
-                      <Button
-                        variant="outline"
-                        disabled
-                        className="border-success text-success text-sm"
-                      >
-                        Completed
-                      </Button>
+                      <Link href={`/candidate/exam/${exam.id}/results`}>
+                        <Button
+                          variant="outline"
+                          className="border-success text-success font-semibold hover:bg-green-50 text-sm w-[140px]"
+                        >
+                          View Results
+                        </Button>
+                      </Link>
                     ) : (
                       <Link href={`/candidate/exam/${exam.id}`}>
                         <Button
