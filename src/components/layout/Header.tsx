@@ -8,9 +8,10 @@ import Image from "next/image";
 
 interface HeaderProps {
   title?: string;
+  centerText?: string;
 }
 
-export default function Header({ title }: HeaderProps) {
+export default function Header({ title, centerText }: HeaderProps) {
   const { user, logout } = useAuthStore();
   const router = useRouter();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -38,7 +39,13 @@ export default function Header({ title }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white">
+    <header
+      className="sticky top-0 z-50 w-full bg-white"
+      style={{
+        boxShadow:
+          "0px 2.71px 4.4px 0px #C0C0C007, 0px 6.86px 11.12px 0px #C0C0C00A, 0px 14px 22.68px 0px #C0C0C00C, 0px 28.84px 46.72px 0px #C0C0C00F, 0px 79px 128px 0px #C0C0C017",
+      }}
+    >
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6">
         {/* Left: Logo */}
         <div className="flex items-center gap-4">
@@ -57,22 +64,22 @@ export default function Header({ title }: HeaderProps) {
           )}
         </div>
 
-        {/* Center: Title (for candidate panel) */}
-        {user?.role === "candidate" && (
-          <h1 className="text-lg font-semibold text-[#2f308c]">
-            Online Assessment
+        {/* Center: Title */}
+        {(centerText || user?.role === "candidate") && (
+          <h1 className="text-lg font-semibold text-header-brand">
+            {centerText || "Online Assessment"}
           </h1>
         )}
 
-        {/* Right: User menu */}
-        {user && (
+        {/* Right: User menu or spacer */}
+        {user ? (
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
               className="flex items-center gap-2 cursor-pointer"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-200">
-                <span className="text-sm font-medium text-gray-600">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-divider">
+                <span className="text-sm font-medium text-body">
                   {user.name.charAt(0)}
                 </span>
               </div>
@@ -91,7 +98,7 @@ export default function Header({ title }: HeaderProps) {
               <div className="absolute right-0 top-full mt-2 w-48 rounded-md border bg-white py-1 shadow-lg">
                 <button
                   onClick={handleLogout}
-                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-gray-50 cursor-pointer"
+                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-danger hover:bg-surface-hover cursor-pointer"
                 >
                   <LogOut className="h-4 w-4" />
                   Sign Out
@@ -99,6 +106,8 @@ export default function Header({ title }: HeaderProps) {
               </div>
             )}
           </div>
+        ) : (
+          centerText && <div className="w-[116px]" />
         )}
       </div>
     </header>

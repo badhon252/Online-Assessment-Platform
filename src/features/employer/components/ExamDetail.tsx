@@ -19,7 +19,7 @@ export default function ExamDetail() {
       <AppShell headerTitle="Online Test">
         <div className="mx-auto max-w-[1440px] px-6 py-8">
           <div className="rounded-xl border bg-white p-10 text-center">
-            <p className="text-gray-500">Exam not found.</p>
+            <p className="text-body">Exam not found.</p>
             <Button
               variant="outline"
               className="mt-4"
@@ -38,7 +38,7 @@ export default function ExamDetail() {
       <div className="mx-auto max-w-[1440px] px-6 py-8">
         <div className="rounded-xl border bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-gray-800">
+            <h2 className="text-xl font-semibold text-heading">
               Manage Online Test
             </h2>
           </div>
@@ -46,15 +46,15 @@ export default function ExamDetail() {
           {/* Stepper */}
           <div className="mb-8 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 text-[#6c3bfa]">
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6c3bfa] text-xs font-medium text-white">
+              <div className="flex items-center gap-2 text-primary">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-medium text-white">
                   <CheckCircle className="h-3.5 w-3.5" />
                 </div>
                 <span className="text-sm font-medium">Basic Info</span>
               </div>
-              <div className="h-px w-20 bg-gray-300" />
-              <div className="flex items-center gap-2 text-[#6c3bfa]">
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6c3bfa] text-xs font-medium text-white">
+              <div className="h-px w-20 bg-divider" />
+              <div className="flex items-center gap-2 text-primary">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-medium text-white">
                   <CheckCircle className="h-3.5 w-3.5" />
                 </div>
                 <span className="text-sm font-medium">Questions Sets</span>

@@ -3,7 +3,7 @@ import { Phone, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t bg-[#130B2C] text-white">
+    <footer className="mt-auto border-t bg-footer-bg text-white">
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6">
         <div className="flex items-center gap-2 text-sm">
           <span className="text-white text-xl font-normal">Powered by</span>

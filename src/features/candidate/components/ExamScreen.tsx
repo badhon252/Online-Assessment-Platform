@@ -208,11 +208,11 @@ export default function ExamScreen() {
             >
               <div className="flex flex-col items-center gap-4 py-4">
                 <div className="relative">
-                  <Clock className="h-16 w-16 text-blue-500" />
-                  <XCircle className="absolute -right-1 -bottom-1 h-7 w-7 text-red-500" />
+                  <Clock className="h-16 w-16 text-info" />
+                  <XCircle className="absolute -right-1 -bottom-1 h-7 w-7 text-danger" />
                 </div>
                 <h3 className="text-xl font-semibold">Timeout!</h3>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-body">
                   Dear {user.name}, Your exam time has been finished. Thank you
                   for participating.
                 </p>
@@ -236,9 +236,9 @@ export default function ExamScreen() {
       <AppShell>
         <div className="mx-auto max-w-[1440px] px-6 py-16">
           <div className="flex flex-col items-center justify-center rounded-xl border bg-white py-16">
-            <CheckCircle className="mb-4 h-16 w-16 text-blue-500" />
+            <CheckCircle className="mb-4 h-16 w-16 text-info" />
             <h3 className="mb-2 text-xl font-semibold">Test Completed</h3>
-            <p className="mb-6 text-center text-sm text-gray-500">
+            <p className="mb-6 text-center text-sm text-body">
               Congratulations! {user.name}, You have completed your{" "}
               {exam.questionType === "radio" ? "MCQ" : ""} Exam for {exam.title}
               . Thank you for participating.
@@ -261,7 +261,7 @@ export default function ExamScreen() {
       <div className="mx-auto max-w-[1100px] px-6 py-8">
         {/* Offline banner */}
         {!online && (
-          <div className="mb-4 flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          <div className="mb-4 flex items-center gap-2 rounded-lg border border-warning-border bg-warning-bg px-4 py-3 text-sm text-warning-text">
             <WifiOff className="h-4 w-4 shrink-0" />
             <span>
               You are offline. Your answers are being saved locally and will
@@ -275,7 +275,7 @@ export default function ExamScreen() {
           <p className="text-base font-medium">
             Question ({currentIndex + 1}/{totalQuestions})
           </p>
-          <div className="rounded-lg bg-[#f8f8fc] px-4 py-2 text-base font-semibold">
+          <div className="rounded-lg bg-surface px-4 py-2 text-base font-semibold">
             {formattedTime} left
           </div>
         </div>
@@ -296,8 +296,8 @@ export default function ExamScreen() {
                     key={opt.id}
                     className={`flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 transition-colors ${
                       selected
-                        ? "border-[#6c3bfa] bg-[#f5f3ff]"
-                        : "border-gray-200 hover:bg-gray-50"
+                        ? "border-primary bg-primary-light"
+                        : "border-divider hover:bg-surface-hover"
                     }`}
                   >
                     <input
@@ -305,7 +305,7 @@ export default function ExamScreen() {
                       name={`q-${currentQuestion.id}`}
                       checked={selected}
                       onChange={() => handleRadioChange(opt.id)}
-                      className="accent-[#6c3bfa]"
+                      className="accent-primary"
                     />
                     <span className="text-sm">{opt.text}</span>
                   </label>
@@ -326,15 +326,15 @@ export default function ExamScreen() {
                     key={opt.id}
                     className={`flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 transition-colors ${
                       selected
-                        ? "border-[#6c3bfa] bg-[#f5f3ff]"
-                        : "border-gray-200 hover:bg-gray-50"
+                        ? "border-primary bg-primary-light"
+                        : "border-divider hover:bg-surface-hover"
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={selected}
                       onChange={() => handleCheckboxChange(opt.id)}
-                      className="accent-[#6c3bfa]"
+                      className="accent-primary"
                     />
                     <span className="text-sm">{opt.text}</span>
                   </label>
@@ -362,7 +362,7 @@ export default function ExamScreen() {
             </Button>
             <Button
               onClick={handleSaveAndContinue}
-              className="bg-[#6c3bfa] text-white hover:bg-[#5a2de0]"
+              className="bg-primary text-primary-foreground hover:bg-primary-hover"
             >
               {currentIndex === totalQuestions - 1
                 ? "Submit"

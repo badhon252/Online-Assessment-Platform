@@ -16,6 +16,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const ITEMS_PER_PAGE_OPTIONS = [4, 8, 12];
 
@@ -42,11 +43,11 @@ export default function EmployerDashboard() {
   );
 
   return (
-    <AppShell headerTitle="Dashboard">
+    <AppShell headerTitle="Online Test">
       <div className="mx-auto max-w-[1440px] px-6 py-8">
         {/* Top bar */}
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold text-gray-800">Online Tests</h2>
+          <h2 className="text-2xl font-semibold text-heading">Online Tests</h2>
           <div className="flex items-center gap-4">
             <div className="relative">
               <Input
@@ -58,12 +59,17 @@ export default function EmployerDashboard() {
                 }}
                 className="h-10 w-72 pr-10"
               />
-              <button className="absolute right-0 top-0 flex h-10 w-10 items-center justify-center rounded-r-md bg-[#6c3bfa] text-white">
-                <Search className="h-4 w-4" />
+              <button className="absolute right-0 top-0 flex h-10 w-10 items-center justify-center rounded-r-md  text-primary-foreground">
+                <Image
+                  src="/images/ai-search.svg"
+                  fill
+                  alt="search icon"
+                  className="p-1"
+                />
               </button>
             </div>
             <Link href="/employer/test/create">
-              <Button className="h-10 bg-[#6c3bfa] px-5 text-white hover:bg-[#5a2de0]">
+              <Button className="h-10 bg-primary px-5 text-primary-foreground hover:bg-primary-hover">
                 Create Online Test
               </Button>
             </Link>
@@ -72,67 +78,19 @@ export default function EmployerDashboard() {
 
         {/* Empty state */}
         {exams.length === 0 && (
-          <div className="flex flex-col items-center justify-center rounded-xl border bg-white py-20">
+          <div className="flex flex-col items-center justify-center rounded-xl bg-white py-20">
             <div className="mb-4 flex h-20 w-24 items-center justify-center">
-              <svg
-                viewBox="0 0 80 60"
-                fill="none"
-                className="h-16 w-20"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <rect
-                  x="10"
-                  y="8"
-                  width="50"
-                  height="38"
-                  rx="4"
-                  fill="#e5e7eb"
-                />
-                <rect
-                  x="16"
-                  y="14"
-                  width="24"
-                  height="3"
-                  rx="1.5"
-                  fill="#d1d5db"
-                />
-                <rect
-                  x="16"
-                  y="22"
-                  width="30"
-                  height="3"
-                  rx="1.5"
-                  fill="#d1d5db"
-                />
-                <rect
-                  x="16"
-                  y="30"
-                  width="18"
-                  height="3"
-                  rx="1.5"
-                  fill="#d1d5db"
-                />
-                <circle cx="52" cy="18" r="10" fill="#6c3bfa" opacity="0.2" />
-                <path
-                  d="M49 18L51 20L55 16"
-                  stroke="#6c3bfa"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <circle cx="58" cy="38" r="8" fill="#ef4444" opacity="0.3" />
-                <path
-                  d="M55.5 35.5L60.5 40.5M60.5 35.5L55.5 40.5"
-                  stroke="#ef4444"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <Image
+                src={"/images/no-data.png"}
+                alt="No data available"
+                width={96}
+                height={80}
+              />
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-gray-800">
+            <h3 className="mb-2 text-lg font-semibold text-heading">
               No Online Test Available
             </h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-body">
               Currently, there are no online tests available. Please check back
               later for updates.
             </p>
@@ -148,28 +106,28 @@ export default function EmployerDashboard() {
                   key={exam.id}
                   className="rounded-xl border bg-white p-5 shadow-sm"
                 >
-                  <h3 className="mb-4 text-base font-semibold text-gray-800">
+                  <h3 className="mb-4 text-base font-semibold text-heading">
                     {exam.title}
                   </h3>
-                  <div className="mb-4 flex items-center gap-6 text-sm text-gray-500">
+                  <div className="mb-4 flex items-center gap-6 text-sm text-body">
                     <span className="flex items-center gap-1.5">
                       <Users className="h-4 w-4" />
                       Candidates:{" "}
-                      <strong className="text-gray-700">
+                      <strong className="text-foreground">
                         {exam.totalCandidates.toLocaleString() || "Not Set"}
                       </strong>
                     </span>
                     <span className="flex items-center gap-1.5">
                       <FileText className="h-4 w-4" />
                       Question Set:{" "}
-                      <strong className="text-gray-700">
+                      <strong className="text-foreground">
                         {exam.totalQuestionSets || "Not Set"}
                       </strong>
                     </span>
                     <span className="flex items-center gap-1.5">
                       <Clock className="h-4 w-4" />
                       Exam Slots:{" "}
-                      <strong className="text-gray-700">
+                      <strong className="text-foreground">
                         {exam.totalSlots || "Not Set"}
                       </strong>
                     </span>
@@ -177,7 +135,7 @@ export default function EmployerDashboard() {
                   <Link href={`/employer/test/${exam.id}`}>
                     <Button
                       variant="outline"
-                      className="border-[#6c3bfa] text-[#6c3bfa] hover:bg-[#f5f3ff]"
+                      className="border-primary text-primary hover:bg-primary-light"
                     >
                       View Candidates
                     </Button>
@@ -192,7 +150,7 @@ export default function EmployerDashboard() {
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="flex h-8 w-8 items-center justify-center rounded border text-gray-400 hover:bg-gray-50 disabled:opacity-50"
+                  className="flex h-8 w-8 items-center justify-center rounded border text-caption hover:bg-surface-hover disabled:opacity-50"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -202,13 +160,13 @@ export default function EmployerDashboard() {
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-                  className="flex h-8 w-8 items-center justify-center rounded border text-gray-400 hover:bg-gray-50 disabled:opacity-50"
+                  className="flex h-8 w-8 items-center justify-center rounded border text-caption hover:bg-surface-hover disabled:opacity-50"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="relative flex items-center gap-2 text-sm text-gray-500">
+              <div className="relative flex items-center gap-2 text-sm text-body">
                 <span>Online Test Per Page</span>
                 <button
                   onClick={() => setShowPerPageDropdown(!showPerPageDropdown)}
@@ -226,7 +184,7 @@ export default function EmployerDashboard() {
                           setPage(1);
                           setShowPerPageDropdown(false);
                         }}
-                        className="block w-full px-4 py-1.5 text-left text-sm hover:bg-gray-50"
+                        className="block w-full px-4 py-1.5 text-left text-sm hover:bg-surface-hover"
                       >
                         {n}
                       </button>

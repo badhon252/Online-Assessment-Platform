@@ -209,7 +209,7 @@ function QuestionFormContent({
             <span>Question {editingQuestion ? "" : "1"}</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-sm text-gray-500">Score:</span>
+            <span className="text-sm text-body">Score:</span>
             <Input
               type="number"
               min={1}
@@ -235,7 +235,7 @@ function QuestionFormContent({
       </DialogHeader>
 
       {/* Question Title */}
-      <div className="rounded-lg border bg-gray-50 p-3">
+      <div className="rounded-lg border bg-surface-hover p-3">
         <textarea
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -254,25 +254,25 @@ function QuestionFormContent({
                   <span className="flex h-6 w-6 items-center justify-center rounded-full border text-xs">
                     {opt.label}
                   </span>
-                  <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-500">
+                  <label className="flex cursor-pointer items-center gap-2 text-sm text-body">
                     <input
                       type={type === "radio" ? "radio" : "checkbox"}
                       name="correct-answer"
                       checked={opt.isCorrect}
                       onChange={() => handleCorrectToggle(opt.id)}
-                      className="accent-[#6c3bfa]"
+                      className="accent-primary"
                     />
                     Set as correct answer
                   </label>
                 </div>
                 <button
                   onClick={() => removeOption(opt.id)}
-                  className="text-gray-400 hover:text-red-500"
+                  className="text-caption hover:text-danger"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
-              <div className="mt-2 rounded-lg border bg-gray-50 p-3">
+              <div className="mt-2 rounded-lg border bg-surface-hover p-3">
                 <input
                   type="text"
                   value={opt.text}
@@ -286,7 +286,7 @@ function QuestionFormContent({
 
           <button
             onClick={addOption}
-            className="flex items-center gap-1.5 text-sm text-[#6c3bfa] hover:underline"
+            className="flex items-center gap-1.5 text-sm text-primary hover:underline"
           >
             <Plus className="h-4 w-4" />
             Another options
@@ -296,7 +296,7 @@ function QuestionFormContent({
 
       {/* Text answer */}
       {type === "text" && (
-        <div className="rounded-lg border bg-gray-50 p-3">
+        <div className="rounded-lg border bg-surface-hover p-3">
           <textarea
             value={textAnswer}
             onChange={(e) => setTextAnswer(e.target.value)}
@@ -317,7 +317,7 @@ function QuestionFormContent({
         </Button>
         {!editingQuestion && (
           <Button
-            className="min-w-[140px] bg-[#6c3bfa] text-white hover:bg-[#5a2de0]"
+            className="min-w-[140px] bg-primary text-primary-foreground hover:bg-primary-hover"
             onClick={() => handleSave(true)}
           >
             Save & Add More

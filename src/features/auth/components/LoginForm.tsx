@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import Image from "next/image";
 import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email"),
@@ -55,32 +55,16 @@ export default function LoginForm({ role }: LoginFormProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b bg-white">
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6">
-          <Image
-            src="/logo.svg"
-            alt="Logo"
-            width={116}
-            height={32}
-            className="h-8 w-auto"
-            priority
-          />
-          <h1 className="text-lg font-semibold text-[#2f308c]">
-            Online Assessment
-          </h1>
-          <div className="w-[116px]" /> {/* Spacer for center alignment */}
-        </div>
-      </header>
+      <Header centerText="Akij Resource" />
 
       {/* Main */}
-      <main className="flex flex-1 items-center justify-center bg-[#f8f8fc] px-4">
+      <main className="flex flex-1 items-center justify-center bg-surface px-4">
         <div className="w-full max-w-md">
-          <h2 className="mb-8 text-center text-2xl font-semibold text-gray-800">
+          <h2 className="mb-8 text-center text-2xl font-semibold text-foreground">
             Sign In
           </h2>
 
-          <div className="rounded-2xl border bg-white p-8 shadow-sm">
+          <div className="rounded-2xl border bg-white p-8">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               <div className="space-y-2">
                 <Label htmlFor="email">Email/ User ID</Label>
@@ -92,7 +76,7 @@ export default function LoginForm({ role }: LoginFormProps) {
                   {...register("email")}
                 />
                 {errors.email && (
-                  <p className="text-xs text-red-500">{errors.email.message}</p>
+                  <p className="text-xs text-danger">{errors.email.message}</p>
                 )}
               </div>
 
@@ -109,7 +93,7 @@ export default function LoginForm({ role }: LoginFormProps) {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-caption hover:text-body"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" />
@@ -119,14 +103,14 @@ export default function LoginForm({ role }: LoginFormProps) {
                   </button>
                 </div>
                 {errors.password && (
-                  <p className="text-xs text-red-500">
+                  <p className="text-xs text-danger">
                     {errors.password.message}
                   </p>
                 )}
                 <div className="flex justify-end">
                   <button
                     type="button"
-                    className="text-sm text-gray-500 hover:text-gray-700"
+                    className="text-sm text-body hover:text-heading"
                   >
                     Forget Password?
                   </button>
@@ -136,13 +120,13 @@ export default function LoginForm({ role }: LoginFormProps) {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="h-12 w-full rounded-lg bg-[#6c3bfa] text-base font-medium text-white hover:bg-[#5a2de0]"
+                className="h-12 w-full rounded-lg bg-primary text-base font-medium text-primary-foreground hover:bg-primary-hover"
               >
                 Sign In
               </Button>
             </form>
 
-            <p className="mt-4 text-center text-xs text-gray-400">
+            <p className="mt-4 text-center text-xs text-caption">
               {role === "employer"
                 ? "Demo: employer@test.com / employer123"
                 : "Demo: candidate@test.com / candidate123"}

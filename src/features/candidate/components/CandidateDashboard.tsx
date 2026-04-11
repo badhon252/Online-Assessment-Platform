@@ -53,7 +53,7 @@ export default function CandidateDashboard() {
       <div className="mx-auto max-w-[1440px] px-6 py-8">
         {/* Top bar */}
         <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold text-gray-800">Online Tests</h2>
+          <h2 className="text-2xl font-semibold text-heading">Online Tests</h2>
           <div className="relative">
             <Input
               placeholder="Search by exam title"
@@ -64,7 +64,7 @@ export default function CandidateDashboard() {
               }}
               className="h-10 w-72 pr-10"
             />
-            <button className="absolute right-0 top-0 flex h-10 w-10 items-center justify-center rounded-r-md bg-[#6c3bfa] text-white">
+            <button className="absolute right-0 top-0 flex h-10 w-10 items-center justify-center rounded-r-md bg-primary text-primary-foreground">
               <Search className="h-4 w-4" />
             </button>
           </div>
@@ -81,28 +81,28 @@ export default function CandidateDashboard() {
                     key={exam.id}
                     className="rounded-xl border bg-white p-5 shadow-sm"
                   >
-                    <h3 className="mb-4 text-base font-semibold text-gray-800">
+                    <h3 className="mb-4 text-base font-semibold text-heading">
                       {exam.title}
                     </h3>
-                    <div className="mb-4 flex items-center gap-6 text-sm text-gray-500">
+                    <div className="mb-4 flex items-center gap-6 text-sm text-body">
                       <span className="flex items-center gap-1.5">
                         <Clock className="h-4 w-4" />
                         Duration:{" "}
-                        <strong className="text-gray-700">
+                        <strong className="text-foreground">
                           {exam.duration} min
                         </strong>
                       </span>
                       <span className="flex items-center gap-1.5">
                         <FileText className="h-4 w-4" />
                         Question:{" "}
-                        <strong className="text-gray-700">
+                        <strong className="text-foreground">
                           {exam.questions.length}
                         </strong>
                       </span>
                       <span className="flex items-center gap-1.5">
                         <XCircle className="h-4 w-4" />
                         Negative Marking:{" "}
-                        <strong className="text-gray-700">
+                        <strong className="text-foreground">
                           {exam.negativeMarking}/wrong
                         </strong>
                       </span>
@@ -111,7 +111,7 @@ export default function CandidateDashboard() {
                       <Button
                         variant="outline"
                         disabled
-                        className="border-green-500 text-green-600"
+                        className="border-success text-success"
                       >
                         Completed
                       </Button>
@@ -119,7 +119,7 @@ export default function CandidateDashboard() {
                       <Link href={`/candidate/exam/${exam.id}`}>
                         <Button
                           variant="outline"
-                          className="border-[#6c3bfa] text-[#6c3bfa] hover:bg-[#f5f3ff]"
+                          className="border-primary text-primary hover:bg-primary-light"
                         >
                           Start
                         </Button>
@@ -136,7 +136,7 @@ export default function CandidateDashboard() {
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="flex h-8 w-8 items-center justify-center rounded border text-gray-400 hover:bg-gray-50 disabled:opacity-50"
+                  className="flex h-8 w-8 items-center justify-center rounded border text-caption hover:bg-surface-hover disabled:opacity-50"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -146,13 +146,13 @@ export default function CandidateDashboard() {
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-                  className="flex h-8 w-8 items-center justify-center rounded border text-gray-400 hover:bg-gray-50 disabled:opacity-50"
+                  className="flex h-8 w-8 items-center justify-center rounded border text-caption hover:bg-surface-hover disabled:opacity-50"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="relative flex items-center gap-2 text-sm text-gray-500">
+              <div className="relative flex items-center gap-2 text-sm text-body">
                 <span>Online Test Per Page</span>
                 <button
                   onClick={() => setShowPerPageDropdown(!showPerPageDropdown)}
@@ -170,7 +170,7 @@ export default function CandidateDashboard() {
                           setPage(1);
                           setShowPerPageDropdown(false);
                         }}
-                        className="block w-full px-4 py-1.5 text-left text-sm hover:bg-gray-50"
+                        className="block w-full px-4 py-1.5 text-left text-sm hover:bg-surface-hover"
                       >
                         {n}
                       </button>
@@ -182,7 +182,7 @@ export default function CandidateDashboard() {
           </>
         ) : (
           <div className="flex flex-col items-center justify-center rounded-xl border bg-white py-20">
-            <p className="text-gray-500">No exams available at the moment.</p>
+            <p className="text-body">No exams available at the moment.</p>
           </div>
         )}
       </div>

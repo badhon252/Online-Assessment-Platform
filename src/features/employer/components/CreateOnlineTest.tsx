@@ -83,7 +83,7 @@ export default function CreateOnlineTest() {
         <div className="rounded-xl border bg-white p-6 shadow-sm">
           {/* Header */}
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-gray-800">
+            <h2 className="text-xl font-semibold text-heading">
               Manage Online Test
             </h2>
           </div>
@@ -93,16 +93,16 @@ export default function CreateOnlineTest() {
             <div className="flex items-center gap-3">
               <div
                 className={`flex items-center gap-2 ${
-                  step >= 1 ? "text-[#6c3bfa]" : "text-gray-400"
+                  step >= 1 ? "text-primary" : "text-caption"
                 }`}
               >
                 <div
                   className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium text-white ${
                     step > 1
-                      ? "bg-[#6c3bfa]"
+                      ? "bg-primary"
                       : step === 1
-                        ? "bg-[#6c3bfa]"
-                        : "bg-gray-300"
+                        ? "bg-primary"
+                        : "bg-divider"
                   }`}
                 >
                   {step > 1 ? <Check className="h-3.5 w-3.5" /> : "1"}
@@ -110,16 +110,16 @@ export default function CreateOnlineTest() {
                 <span className="text-sm font-medium">Basic Info</span>
               </div>
 
-              <div className="h-px w-20 bg-gray-300" />
+              <div className="h-px w-20 bg-divider" />
 
               <div
                 className={`flex items-center gap-2 ${
-                  step >= 2 ? "text-[#6c3bfa]" : "text-gray-400"
+                  step >= 2 ? "text-primary" : "text-caption"
                 }`}
               >
                 <div
                   className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium text-white ${
-                    step >= 2 ? "bg-[#6c3bfa]" : "bg-gray-300"
+                    step >= 2 ? "bg-primary" : "bg-divider"
                   }`}
                 >
                   {step > 2 ? <Check className="h-3.5 w-3.5" /> : "2"}
@@ -146,7 +146,7 @@ export default function CreateOnlineTest() {
               >
                 <div>
                   <Label>
-                    Online Test Title <span className="text-red-500">*</span>
+                    Online Test Title <span className="text-danger">*</span>
                   </Label>
                   <Input
                     placeholder="Enter online test title"
@@ -154,7 +154,7 @@ export default function CreateOnlineTest() {
                     {...register("title")}
                   />
                   {errors.title && (
-                    <p className="mt-1 text-xs text-red-500">
+                    <p className="mt-1 text-xs text-danger">
                       {errors.title.message}
                     </p>
                   )}
@@ -163,7 +163,7 @@ export default function CreateOnlineTest() {
                 <div className="grid grid-cols-2 gap-5">
                   <div>
                     <Label>
-                      Total Candidates <span className="text-red-500">*</span>
+                      Total Candidates <span className="text-danger">*</span>
                     </Label>
                     <Input
                       type="number"
@@ -172,14 +172,14 @@ export default function CreateOnlineTest() {
                       {...register("totalCandidates")}
                     />
                     {errors.totalCandidates && (
-                      <p className="mt-1 text-xs text-red-500">
+                      <p className="mt-1 text-xs text-danger">
                         {errors.totalCandidates.message}
                       </p>
                     )}
                   </div>
                   <div>
                     <Label>
-                      Total Slots <span className="text-red-500">*</span>
+                      Total Slots <span className="text-danger">*</span>
                     </Label>
                     <Select
                       onValueChange={(val) =>
@@ -198,7 +198,7 @@ export default function CreateOnlineTest() {
                       </SelectContent>
                     </Select>
                     {errors.totalSlots && (
-                      <p className="mt-1 text-xs text-red-500">
+                      <p className="mt-1 text-xs text-danger">
                         {errors.totalSlots.message}
                       </p>
                     )}
@@ -208,7 +208,7 @@ export default function CreateOnlineTest() {
                 <div className="grid grid-cols-2 gap-5">
                   <div>
                     <Label>
-                      Total Question Set <span className="text-red-500">*</span>
+                      Total Question Set <span className="text-danger">*</span>
                     </Label>
                     <Select
                       onValueChange={(val) =>
@@ -227,14 +227,14 @@ export default function CreateOnlineTest() {
                       </SelectContent>
                     </Select>
                     {errors.totalQuestionSets && (
-                      <p className="mt-1 text-xs text-red-500">
+                      <p className="mt-1 text-xs text-danger">
                         {errors.totalQuestionSets.message}
                       </p>
                     )}
                   </div>
                   <div>
                     <Label>
-                      Question Type <span className="text-red-500">*</span>
+                      Question Type <span className="text-danger">*</span>
                     </Label>
                     <Select
                       onValueChange={(val) => setValue("questionType", val)}
@@ -249,7 +249,7 @@ export default function CreateOnlineTest() {
                       </SelectContent>
                     </Select>
                     {errors.questionType && (
-                      <p className="mt-1 text-xs text-red-500">
+                      <p className="mt-1 text-xs text-danger">
                         {errors.questionType.message}
                       </p>
                     )}
@@ -259,7 +259,7 @@ export default function CreateOnlineTest() {
                 <div className="grid grid-cols-3 gap-5">
                   <div>
                     <Label>
-                      Start Time <span className="text-red-500">*</span>
+                      Start Time <span className="text-danger">*</span>
                     </Label>
                     <Input
                       type="datetime-local"
@@ -267,14 +267,14 @@ export default function CreateOnlineTest() {
                       {...register("startTime")}
                     />
                     {errors.startTime && (
-                      <p className="mt-1 text-xs text-red-500">
+                      <p className="mt-1 text-xs text-danger">
                         {errors.startTime.message}
                       </p>
                     )}
                   </div>
                   <div>
                     <Label>
-                      End Time <span className="text-red-500">*</span>
+                      End Time <span className="text-danger">*</span>
                     </Label>
                     <Input
                       type="datetime-local"
@@ -282,7 +282,7 @@ export default function CreateOnlineTest() {
                       {...register("endTime")}
                     />
                     {errors.endTime && (
-                      <p className="mt-1 text-xs text-red-500">
+                      <p className="mt-1 text-xs text-danger">
                         {errors.endTime.message}
                       </p>
                     )}
@@ -308,7 +308,7 @@ export default function CreateOnlineTest() {
                   </Button>
                   <Button
                     type="submit"
-                    className="bg-[#6c3bfa] text-white hover:bg-[#5a2de0]"
+                    className="bg-primary text-white hover:bg-primary-hover"
                   >
                     Save & Continue
                   </Button>
@@ -324,7 +324,7 @@ export default function CreateOnlineTest() {
                 <h3 className="text-lg font-semibold">Basic Information</h3>
                 <button
                   onClick={() => setIsReview(false)}
-                  className="flex items-center gap-1.5 text-sm text-[#6c3bfa] hover:underline"
+                  className="flex items-center gap-1.5 text-sm text-primary hover:underline"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   Edit
@@ -333,37 +333,37 @@ export default function CreateOnlineTest() {
 
               <div className="space-y-4">
                 <div>
-                  <p className="text-xs text-gray-500">Online Test Title</p>
+                  <p className="text-xs text-body">Online Test Title</p>
                   <p className="text-sm font-medium">{savedData.title}</p>
                 </div>
                 <div className="grid grid-cols-4 gap-4">
                   <div>
-                    <p className="text-xs text-gray-500">Total Candidates</p>
+                    <p className="text-xs text-body">Total Candidates</p>
                     <p className="text-sm font-medium">
                       {savedData.totalCandidates.toLocaleString()}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Total Slots</p>
+                    <p className="text-xs text-body">Total Slots</p>
                     <p className="text-sm font-medium">
                       {savedData.totalSlots}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">Total Question Set</p>
+                    <p className="text-xs text-body">Total Question Set</p>
                     <p className="text-sm font-medium">
                       {savedData.totalQuestionSets}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-body">
                       Duration Per Slots (Minutes)
                     </p>
                     <p className="text-sm font-medium">{savedData.duration}</p>
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Question Type</p>
+                  <p className="text-xs text-body">Question Type</p>
                   <p className="text-sm font-medium uppercase">
                     {savedData.questionType === "radio"
                       ? "MCQ"
@@ -381,7 +381,7 @@ export default function CreateOnlineTest() {
                 </Button>
                 <Button
                   onClick={handleSaveAndContinue}
-                  className="bg-[#6c3bfa] text-white hover:bg-[#5a2de0]"
+                  className="bg-primary text-white hover:bg-primary-hover"
                 >
                   Save & Continue
                 </Button>

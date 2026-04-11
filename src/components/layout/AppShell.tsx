@@ -12,7 +12,7 @@ export default function AppShell({ children, headerTitle }: AppShellProps) {
   return (
     <div className="flex min-h-screen flex-col">
       <Header title={headerTitle} />
-      <main className="flex-1 bg-[#f8f8fc]">{children}</main>
+      <main className="flex-1 bg-surface">{children}</main>
       <Footer />
     </div>
   );

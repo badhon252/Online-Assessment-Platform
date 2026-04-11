@@ -23,23 +23,23 @@ export default function Home() {
   if (isAuthenticated) return null;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#f8f8fc]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-surface">
       <div className="mb-10">
         <Image src="/logo.svg" alt="Logo" width={180} height={50} priority />
       </div>
-      <h1 className="mb-2 text-2xl font-semibold text-gray-800">
+      <h1 className="mb-2 text-2xl font-semibold text-heading">
         Online Assessment Platform
       </h1>
-      <p className="mb-10 text-gray-500">Choose your panel to sign in</p>
+      <p className="mb-10 text-body">Choose your panel to sign in</p>
 
       <div className="flex gap-6">
         <Link
           href="/employer/login"
           className="flex h-40 w-56 flex-col items-center justify-center gap-3 rounded-xl border bg-white shadow-sm transition-shadow hover:shadow-md"
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f0ebff]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-lighter">
             <svg
-              className="h-6 w-6 text-[#6c3bfa]"
+              className="h-6 w-6 text-primary"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -52,19 +52,17 @@ export default function Home() {
               />
             </svg>
           </div>
-          <span className="text-lg font-semibold text-gray-800">Employer</span>
-          <span className="text-xs text-gray-500">
-            Manage tests & candidates
-          </span>
+          <span className="text-lg font-semibold text-heading">Employer</span>
+          <span className="text-xs text-body">Manage tests & candidates</span>
         </Link>
 
         <Link
           href="/candidate/login"
           className="flex h-40 w-56 flex-col items-center justify-center gap-3 rounded-xl border bg-white shadow-sm transition-shadow hover:shadow-md"
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f0ebff]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-lighter">
             <svg
-              className="h-6 w-6 text-[#6c3bfa]"
+              className="h-6 w-6 text-primary"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -77,8 +75,8 @@ export default function Home() {
               />
             </svg>
           </div>
-          <span className="text-lg font-semibold text-gray-800">Candidate</span>
-          <span className="text-xs text-gray-500">Take online assessments</span>
+          <span className="text-lg font-semibold text-heading">Candidate</span>
+          <span className="text-xs text-body">Take online assessments</span>
         </Link>
       </div>
     </div>

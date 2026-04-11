@@ -51,16 +51,16 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
           {exam.questions.map((question, index) => (
             <div key={question.id} className="rounded-lg border bg-white p-5">
               <div className="mb-3 flex items-center justify-between">
-                <h4 className="text-sm font-semibold text-gray-800">
+                <h4 className="text-sm font-semibold text-heading">
                   Question {index + 1}
                 </h4>
-                <div className="flex items-center gap-3 text-xs text-gray-500">
+                <div className="flex items-center gap-3 text-xs text-body">
                   <span>{getTypeLabel(question.type)}</span>
                   <span>{question.score} pt</span>
                 </div>
               </div>
 
-              <p className="mb-4 font-medium text-gray-800">{question.title}</p>
+              <p className="mb-4 font-medium text-heading">{question.title}</p>
 
               {/* Options */}
               {question.type !== "text" && (
@@ -70,15 +70,15 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
                       key={opt.id}
                       className={`flex items-center justify-between rounded-lg border px-4 py-2.5 text-sm ${
                         opt.isCorrect
-                          ? "border-green-200 bg-green-50"
-                          : "border-gray-100"
+                          ? "border-success-border bg-success-light"
+                          : "border-divider"
                       }`}
                     >
                       <span>
                         {opt.label}. {opt.text}
                       </span>
                       {opt.isCorrect && (
-                        <CheckCircle className="h-5 w-5 text-green-500" />
+                        <CheckCircle className="h-5 w-5 text-success" />
                       )}
                     </div>
                   ))}
@@ -87,7 +87,7 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
 
               {/* Text answer display */}
               {question.type === "text" && question.correctAnswer && (
-                <div className="rounded-lg border bg-gray-50 p-3 text-sm text-gray-600">
+                <div className="rounded-lg border bg-surface-hover p-3 text-sm text-body">
                   {question.correctAnswer}
                 </div>
               )}
@@ -96,13 +96,13 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
               <div className="mt-4 flex items-center justify-between">
                 <button
                   onClick={() => handleEdit(question)}
-                  className="text-sm font-medium text-[#6c3bfa] hover:underline"
+                  className="text-sm font-medium text-primary hover:underline"
                 >
                   Edit
                 </button>
                 <button
                   onClick={() => removeQuestion(examId, question.id)}
-                  className="text-sm font-medium text-red-500 hover:underline"
+                  className="text-sm font-medium text-danger hover:underline"
                 >
                   Remove From Exam
                 </button>
@@ -115,7 +115,7 @@ export default function QuestionSetsStep({ examId }: QuestionSetsStepProps) {
       {/* Add Question button */}
       <Button
         onClick={handleAddNew}
-        className="mt-6 h-12 w-full bg-[#6c3bfa] text-base text-white hover:bg-[#5a2de0]"
+        className="mt-6 h-12 w-full bg-primary text-base text-primary-foreground hover:bg-primary-hover"
       >
         Add Question
       </Button>
