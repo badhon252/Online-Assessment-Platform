@@ -17,31 +17,8 @@ import {
   Trophy,
   AlertTriangle,
 } from "lucide-react";
+import { ScoreCard } from "@/components/shared";
 import type { QuestionResult } from "@/shared/exam";
-
-function ScoreCard({
-  label,
-  value,
-  icon: Icon,
-  color,
-}: {
-  label: string;
-  value: string | number;
-  icon: React.ComponentType<{ className?: string }>;
-  color: string;
-}) {
-  return (
-    <div className="flex items-center gap-3 rounded-lg border bg-white p-4">
-      <div className={`rounded-full p-2 ${color}`}>
-        <Icon className="h-5 w-5" />
-      </div>
-      <div>
-        <p className="text-sm text-body">{label}</p>
-        <p className="text-lg font-semibold">{value}</p>
-      </div>
-    </div>
-  );
-}
 
 function QuestionResultCard({
   result,
