@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__figma__get_design_context",
+      "mcp__figma__whoami",
+      "mcp__figma__get_screenshot",
+      "Bash(mkdir -p \"/home/khalid-hossain/Desktop/work-space/quiz/src/app/employer/test/[id]\")",
+      "Bash(mkdir -p \"/home/khalid-hossain/Desktop/work-space/quiz/src/app/candidate/exam/[id]\")",
+      "Bash(npx next:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)",
+      "Bash(git commit -m 'feat: add employer dashboard with exam cards and pagination:*)",
+      "Bash(git commit -m 'feat: add create online test with multi-step form and question management:*)",
+      "Bash(git commit -m 'feat: add candidate dashboard with exam cards and pagination:*)",
+      "Bash(git commit -m 'feat: add candidate exam screen with timer and behavior tracking:*)",
+      "Bash(git commit -m 'feat: add mock API routes for authentication and exam management:*)",
+      "Bash(git filter-branch:*)",
+      "Bash(npx tsc:*)",
+      "Bash(find /home/khalid-hossain/Desktop/work-space/quiz/src -type f \\\\\\( -name \"*.tsx\" -o -name \"*.ts\" \\\\\\) -exec grep -l \"new Date\\\\|timer\\\\|timeout\\\\|countdown\" {} \\\\;)",
+      "Bash(npx eslint:*)"
+    ]
+  }
+}
